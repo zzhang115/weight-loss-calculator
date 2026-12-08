@@ -29,6 +29,10 @@ const copy = copyElement ? JSON.parse(copyElement.textContent) : {
 };
 const decimalOptions = { minimumFractionDigits: 1, maximumFractionDigits: 1 };
 const decimalFormat = new Intl.NumberFormat(document.documentElement.lang, decimalOptions);
+const inputFormat = new Intl.NumberFormat(document.documentElement.lang, {
+  maximumFractionDigits: 2,
+  useGrouping: false,
+});
 const percentageFormat = new Intl.NumberFormat(document.documentElement.lang, {
   ...decimalOptions,
   style: 'percent',
@@ -53,7 +57,11 @@ function imperialLengthInInches(value) {
 
 function measurementValue(input) {
   const converted = convertedValues.get(input);
-  return converted?.displayed === input.value ? converted.exact : input.valueAsNumber;
+  if (converted?.displayed === input.value) return converted.exact;
+  if (input.type === 'number') return input.valueAsNumber;
+
+  const value = input.value.trim().replace(',', '.');
+  return /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value) ? Number(value) : NaN;
 }
 
 function setConvertedValue(input, value) {
@@ -62,7 +70,7 @@ function setConvertedValue(input, value) {
     convertedValues.delete(input);
     return;
   }
-  input.value = Number(value.toFixed(2));
+  input.value = input.type === 'text' ? inputFormat.format(value) : Number(value.toFixed(2));
   convertedValues.set(input, { displayed: input.value, exact: value });
 }
 
@@ -71,8 +79,8 @@ function readImperialHeight() {
   if ((!heightFeet.value && !heightInches.value) || heightFeet.validity.badInput || heightInches.validity.badInput) return NaN;
 
   const feet = heightFeet.value ? heightFeet.valueAsNumber : 0;
-  const inches = heightInches.value ? heightInches.valueAsNumber : 0;
-  if (!Number.isInteger(feet) || feet < 0 || inches < 0 || (heightFeet.value && inches >= 12)) return NaN;
+  const inches = heightInches.value ? measurementValue(heightInches) : 0;
+  if (!Number.isInteger(feet) || feet < 0 || !Number.isFinite(inches) || inches < 0 || (heightFeet.value && inches >= 12)) return NaN;
   return feet * 12 + inches;
 }
 
@@ -85,7 +93,8 @@ function setImperialHeight(inches) {
   }
   const displayed = Number(inches.toFixed(2));
   heightFeet.value = Math.floor(displayed / 12);
-  heightInches.value = Number((displayed % 12).toFixed(2));
+  const remainingInches = Number((displayed % 12).toFixed(2));
+  heightInches.value = heightInches.type === 'text' ? inputFormat.format(remainingInches) : remainingInches;
   exactImperialHeight = inches;
 }
 
@@ -154,7 +163,7 @@ bodyFatForm.addEventListener('paste', event => {
   event.preventDefault();
   if (imperialHeight) setImperialHeight(inches);
   else {
-    input.value = inches;
+    input.value = input.type === 'text' ? String(inches).replace('.', ',') : inches;
     convertedValues.delete(input);
   }
   clearBodyFatOutput();

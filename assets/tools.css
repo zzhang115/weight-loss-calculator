@@ -49,7 +49,7 @@ body { font-family: var(--font); color: var(--gray1); background: var(--gray5); 
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
 .form-group { display: flex; flex-direction: column; gap: 6px; }
 label { font-size: .85rem; font-weight: 600; color: var(--gray2); }
-input[type="number"], select, input[type="range"] {
+input[type="number"], :where(.body-fat-fields) input[type="text"], select, input[type="range"] {
   width: 100%;
   padding: 10px 14px;
   border: 1.5px solid var(--gray4);
@@ -60,7 +60,7 @@ input[type="number"], select, input[type="range"] {
   background: var(--white);
   color: var(--gray1);
 }
-input[type="number"]:focus, select:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px rgba(46,125,50,.12); }
+input[type="number"]:focus, :where(.body-fat-fields) input[type="text"]:focus, select:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px rgba(46,125,50,.12); }
 input[type="range"] { padding: 4px 0; border: none; accent-color: var(--green); cursor: pointer; }
 .unit-toggle { display: flex; gap: 0; margin-bottom: 16px; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--green); width: fit-content; }
 .unit-btn { padding: 7px 20px; border: none; background: var(--white); font-family: var(--font); font-size: .88rem; font-weight: 600; color: var(--green); cursor: pointer; transition: all .2s; }

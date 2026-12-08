@@ -146,7 +146,7 @@
               <span class="length-suffix" aria-hidden="true">′</span>
             </label>
             <label class="length-field">
-              <input type="number" id="bf-height-inches" name="heightInches" inputmode="decimal" min="0" step="any" placeholder="7" aria-label="Taille en pouces" aria-describedby="bf-height-help">
+              <input type="text" id="bf-height-inches" name="heightInches" inputmode="decimal" placeholder="7" aria-label="Taille en pouces" aria-describedby="bf-height-help">
               <span class="length-suffix" aria-hidden="true">″</span>
             </label>
           </div>
@@ -154,19 +154,19 @@
         </fieldset>
         <div class="form-group" id="bf-height-metric">
           <label for="bf-height">Taille (cm)</label>
-          <input type="number" id="bf-height" name="height" inputmode="decimal" min="0" step="any" required placeholder="p. ex. 170">
+          <input type="text" id="bf-height" name="height" inputmode="decimal" required placeholder="p. ex. 170">
         </div>
         <div class="form-group">
           <label for="bf-neck">Tour de cou (<span data-length-unit>cm</span>)</label>
           <div class="length-field">
-            <input type="number" id="bf-neck" name="neck" data-measure="length" inputmode="decimal" min="0" step="any" required placeholder="p. ex. 38">
+            <input type="text" id="bf-neck" name="neck" data-measure="length" inputmode="decimal" required placeholder="p. ex. 38">
             <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
           </div>
         </div>
         <div class="form-group">
           <label for="bf-waist">Tour de taille (<span data-length-unit>cm</span>)</label>
           <div class="length-field">
-            <input type="number" id="bf-waist" name="waist" data-measure="length" inputmode="decimal" min="0" step="any" aria-describedby="bf-waist-help" required placeholder="p. ex. 86">
+            <input type="text" id="bf-waist" name="waist" data-measure="length" inputmode="decimal" aria-describedby="bf-waist-help" required placeholder="p. ex. 86">
             <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
           </div>
           <p id="bf-waist-help" class="field-hint">Mesurez au niveau du nombril.</p>
@@ -174,13 +174,13 @@
         <div class="form-group" id="bf-hip-group" hidden>
           <label for="bf-hip">Tour de hanches (<span data-length-unit>cm</span>)</label>
           <div class="length-field">
-            <input type="number" id="bf-hip" name="hip" data-measure="length" inputmode="decimal" min="0" step="any" placeholder="p. ex. 102" disabled>
+            <input type="text" id="bf-hip" name="hip" data-measure="length" inputmode="decimal" placeholder="p. ex. 102" disabled>
             <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
           </div>
         </div>
         <div class="form-group">
           <label for="bf-weight">Poids (<span data-weight-unit>kg</span>) <span class="optional">facultatif</span></label>
-          <input type="number" id="bf-weight" name="weight" data-measure="weight" inputmode="decimal" step="any" placeholder="p. ex. 73">
+          <input type="text" id="bf-weight" name="weight" data-measure="weight" inputmode="decimal" placeholder="p. ex. 73">
         </div>
       </div>
       <p class="form-error" id="bf-error" role="alert" hidden></p>

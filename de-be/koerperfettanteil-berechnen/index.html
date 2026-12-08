@@ -146,7 +146,7 @@
               <span class="length-suffix" aria-hidden="true">′</span>
             </label>
             <label class="length-field">
-              <input type="number" id="bf-height-inches" name="heightInches" inputmode="decimal" min="0" step="any" placeholder="7" aria-label="Körpergröße in Zoll" aria-describedby="bf-height-help">
+              <input type="text" id="bf-height-inches" name="heightInches" inputmode="decimal" placeholder="7" aria-label="Körpergröße in Zoll" aria-describedby="bf-height-help">
               <span class="length-suffix" aria-hidden="true">″</span>
             </label>
           </div>
@@ -154,19 +154,19 @@
         </fieldset>
         <div class="form-group" id="bf-height-metric">
           <label for="bf-height">Körpergröße (cm)</label>
-          <input type="number" id="bf-height" name="height" inputmode="decimal" min="0" step="any" required placeholder="z. B. 170">
+          <input type="text" id="bf-height" name="height" inputmode="decimal" required placeholder="z. B. 170">
         </div>
         <div class="form-group">
           <label for="bf-neck">Halsumfang (<span data-length-unit>cm</span>)</label>
           <div class="length-field">
-            <input type="number" id="bf-neck" name="neck" data-measure="length" inputmode="decimal" min="0" step="any" required placeholder="z. B. 38">
+            <input type="text" id="bf-neck" name="neck" data-measure="length" inputmode="decimal" required placeholder="z. B. 38">
             <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
           </div>
         </div>
         <div class="form-group">
           <label for="bf-waist">Taillenumfang (<span data-length-unit>cm</span>)</label>
           <div class="length-field">
-            <input type="number" id="bf-waist" name="waist" data-measure="length" inputmode="decimal" min="0" step="any" aria-describedby="bf-waist-help" required placeholder="z. B. 86">
+            <input type="text" id="bf-waist" name="waist" data-measure="length" inputmode="decimal" aria-describedby="bf-waist-help" required placeholder="z. B. 86">
             <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
           </div>
           <p id="bf-waist-help" class="field-hint">Miss auf Höhe deines Nabels.</p>
@@ -174,13 +174,13 @@
         <div class="form-group" id="bf-hip-group" hidden>
           <label for="bf-hip">Hüftumfang (<span data-length-unit>cm</span>)</label>
           <div class="length-field">
-            <input type="number" id="bf-hip" name="hip" data-measure="length" inputmode="decimal" min="0" step="any" placeholder="z. B. 102" disabled>
+            <input type="text" id="bf-hip" name="hip" data-measure="length" inputmode="decimal" placeholder="z. B. 102" disabled>
             <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
           </div>
         </div>
         <div class="form-group">
           <label for="bf-weight">Gewicht (<span data-weight-unit>kg</span>) <span class="optional">optional</span></label>
-          <input type="number" id="bf-weight" name="weight" data-measure="weight" inputmode="decimal" step="any" placeholder="z. B. 73">
+          <input type="text" id="bf-weight" name="weight" data-measure="weight" inputmode="decimal" placeholder="z. B. 73">
         </div>
       </div>
       <p class="form-error" id="bf-error" role="alert" hidden></p>
