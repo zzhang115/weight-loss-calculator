@@ -306,6 +306,63 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: #42564e;
 }
 
+.body-fat-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 0 12px;
+}
+
+.body-fat-languages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: .83rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.body-fat-languages a:hover, .body-fat-languages a[aria-current="page"] {
+  border-color: var(--green);
+  background: var(--greenlt);
+}
+
+.body-fat-language-suggestion {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-bottom: 12px;
+  padding: 3px 4px 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--greenlt);
+  font-size: .86rem;
+}
+
+.home-copy > .body-fat-language-suggestion { margin-block: 12px 0; }
+.language-suggestion-links { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.language-suggestion-links a { color: var(--green); font-weight: 800; text-underline-offset: .15em; }
+
+.body-fat-language-suggestion button {
+  flex: 0 0 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.body-fat-language-suggestion button:hover { background: #dce5d6; }
+
 .tool-main .card {
   min-width: 0;
   border: 1px solid var(--line);

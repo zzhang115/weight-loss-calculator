@@ -11,6 +11,28 @@ const hipGroup = document.getElementById('bf-hip-group');
 const convertedValues = new WeakMap();
 const poundsToKilograms = 0.45359237;
 const inchesToCentimeters = 2.54;
+const copyElement = document.getElementById('bf-copy');
+const copy = copyElement ? JSON.parse(copyElement.textContent) : {
+  example: 'e.g.',
+  waistFemale: 'Measure around your natural waist.',
+  waistMale: 'Measure around your navel.',
+  heightImperial: 'Enter a positive height. With feet filled in, use fewer than 12 inches.',
+  heightMetric: 'Enter a positive height in centimeters.',
+  measurement: 'Enter a positive measurement for {field}.',
+  fields: { neck: 'neck', waist: 'waist', hip: 'hip', weight: 'weight' },
+  circumferenceFemale: 'Your waist and hip measurements must add up to more than your neck measurement.',
+  circumferenceMale: 'Your waist measurement must be larger than your neck measurement.',
+  outOfRange: 'These measurements produced an out-of-range estimate. Check the units and measurements.',
+  bodyFat: 'Estimated body fat',
+  fatMass: 'Estimated fat mass',
+  leanMass: 'Estimated fat-free mass',
+};
+const decimalOptions = { minimumFractionDigits: 1, maximumFractionDigits: 1 };
+const decimalFormat = new Intl.NumberFormat(document.documentElement.lang, decimalOptions);
+const percentageFormat = new Intl.NumberFormat(document.documentElement.lang, {
+  ...decimalOptions,
+  style: 'percent',
+});
 const examples = {
   in: { neck: 15, waist: 34, hip: 40, weight: 160 },
   cm: { neck: 38, waist: 86, hip: 102, weight: 73 },
@@ -19,7 +41,7 @@ let inputUnit = bodyFatForm.elements.unit.value;
 let exactImperialHeight;
 
 function imperialLengthInInches(value) {
-  const text = value.trim();
+  const text = value.trim().replace(',', '.');
   const feetAndInches = text.match(/^(\d+)\s*(?:['‘’′]|ft)\s*(?:(\d+(?:\.\d+)?|\.\d+)\s*(?:["“”″]|in)?)?$/i);
   if (feetAndInches) {
     const inches = Number(feetAndInches[2] ?? 0);
@@ -72,7 +94,7 @@ function updateBodyFatFields() {
   hipGroup.hidden = !female;
   bodyFatForm.elements.hip.disabled = !female;
   bodyFatForm.elements.hip.required = female;
-  waistHelp.textContent = female ? 'Measure around your natural waist.' : 'Measure around your navel.';
+  waistHelp.textContent = female ? copy.waistFemale : copy.waistMale;
 }
 
 function updateBodyFatUnits(nextUnit) {
@@ -90,7 +112,7 @@ function updateBodyFatUnits(nextUnit) {
       const factor = input.dataset.measure === 'length' ? inchesToCentimeters : poundsToKilograms;
       setConvertedValue(input, useMetric ? value * factor : value / factor);
     }
-    input.placeholder = 'e.g. ' + examples[nextUnit][input.name];
+    input.placeholder = copy.example + ' ' + examples[nextUnit][input.name];
   }
   for (const label of bodyFatForm.querySelectorAll('[data-length-unit]')) {
     label.textContent = nextUnit;
@@ -153,9 +175,7 @@ bodyFatForm.addEventListener('submit', event => {
   const imperial = inputUnit === 'in';
   const heightValue = imperial ? readImperialHeight() : measurementValue(height);
   if (!Number.isFinite(heightValue) || heightValue <= 0) {
-    const message = imperial
-      ? 'Enter a positive height. With feet filled in, use fewer than 12 inches.'
-      : 'Enter a positive height in centimeters.';
+    const message = imperial ? copy.heightImperial : copy.heightMetric;
     reportBodyFatError(message, imperial ? heightFeet : height);
     return;
   }
@@ -167,15 +187,13 @@ bodyFatForm.addEventListener('submit', event => {
     return !Number.isFinite(value) || value <= 0;
   });
   if (invalid) {
-    reportBodyFatError('Enter a positive measurement for ' + invalid.name + '.', invalid);
+    reportBodyFatError(copy.measurement.replace('{field}', copy.fields[invalid.name]), invalid);
     return;
   }
 
   const circumference = measurementValue(waist) - measurementValue(neck) + (female ? measurementValue(hip) : 0);
   if (circumference <= 0) {
-    const message = female
-      ? 'Your waist and hip measurements must add up to more than your neck measurement.'
-      : 'Your waist measurement must be larger than your neck measurement.';
+    const message = female ? copy.circumferenceFemale : copy.circumferenceMale;
     reportBodyFatError(message, waist);
     return;
   }
@@ -190,17 +208,17 @@ bodyFatForm.addEventListener('submit', event => {
   const percentage = 495 / density - 450;
 
   if (!Number.isFinite(percentage) || percentage <= 0 || percentage >= 100) {
-    reportBodyFatError('These measurements produced an out-of-range estimate. Check the units and measurements.', waist);
+    reportBodyFatError(copy.outOfRange, waist);
     return;
   }
 
-  const percentageMarkup = `<div class="result-box highlight"><span class="result-label">Estimated body fat</span><div id="r-bf" class="result-value">${percentage.toFixed(1)}%</div></div>`;
+  const percentageMarkup = `<div class="result-box highlight"><span class="result-label">${copy.bodyFat}</span><div id="r-bf" class="result-value">${percentageFormat.format(percentage / 100)}</div></div>`;
   const mass = measurementValue(weight);
   const weightUnit = inputUnit === 'in' ? 'lb' : 'kg';
   const fatMass = mass * percentage / 100;
   const massMarkup = Number.isFinite(mass) ? `
-    <div class="result-box"><span class="result-label">Estimated fat mass</span><div id="r-bf-fat" class="result-value">${fatMass.toFixed(1)} ${weightUnit}</div></div>
-    <div class="result-box"><span class="result-label">Estimated fat-free mass</span><div id="r-bf-lean" class="result-value">${(mass - fatMass).toFixed(1)} ${weightUnit}</div></div>` : '';
+    <div class="result-box"><span class="result-label">${copy.fatMass}</span><div id="r-bf-fat" class="result-value">${decimalFormat.format(fatMass)} ${weightUnit}</div></div>
+    <div class="result-box"><span class="result-label">${copy.leanMass}</span><div id="r-bf-lean" class="result-value">${decimalFormat.format(mass - fatMass)} ${weightUnit}</div></div>` : '';
   bodyFatResults.innerHTML = `<div class="results-grid">${percentageMarkup}${massMarkup}</div>`;
   bodyFatResults.classList.add('show');
 });

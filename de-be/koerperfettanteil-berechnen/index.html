@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Körperfettanteil berechnen | HealthMetricHub</title>
+<meta name="description" content="Schätze deinen Körperfettanteil mit einem Maßband. Gib zusätzlich dein Gewicht ein, um Fettmasse und fettfreie Masse zu schätzen.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="canonical" href="https://www.healthmetrichub.com/de-be/koerperfettanteil-berechnen/">
+<link rel="alternate" hreflang="en" href="https://www.healthmetrichub.com/body-fat-calculator/">
+<link rel="alternate" hreflang="fr" href="https://www.healthmetrichub.com/fr/calculateur-masse-grasse/">
+<link rel="alternate" hreflang="fr-CA" href="https://www.healthmetrichub.com/fr/calculateur-masse-grasse/">
+<link rel="alternate" hreflang="fr-BE" href="https://www.healthmetrichub.com/fr/calculateur-masse-grasse/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.healthmetrichub.com/pt-br/calculadora-percentual-de-gordura-corporal/">
+<link rel="alternate" hreflang="nl-BE" href="https://www.healthmetrichub.com/nl-be/vetpercentage-berekenen/">
+<link rel="alternate" hreflang="de-BE" href="https://www.healthmetrichub.com/de-be/koerperfettanteil-berechnen/">
+<link rel="alternate" hreflang="x-default" href="https://www.healthmetrichub.com/body-fat-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HealthMetricHub">
+<meta property="og:title" content="Körperfettanteil berechnen | HealthMetricHub">
+<meta property="og:description" content="Schätze deinen Körperfettanteil mit einem Maßband. Gib zusätzlich dein Gewicht ein, um Fettmasse und fettfreie Masse zu schätzen.">
+<meta property="og:url" content="https://www.healthmetrichub.com/de-be/koerperfettanteil-berechnen/">
+<meta property="og:image" content="https://www.healthmetrichub.com/images/body-fat-measuring-tools.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Ein Maßband, ein Taschenrechner und ein Notizbuch auf einem Schreibtisch">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Körperfettanteil berechnen",
+      "url": "https://www.healthmetrichub.com/de-be/koerperfettanteil-berechnen/",
+      "description": "Schätze deinen Körperfettanteil mit einem Maßband. Gib zusätzlich dein Gewicht ein, um Fettmasse und fettfreie Masse zu schätzen.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "de-BE",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BrotkrümelnavigationList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HealthMetricHub",
+          "item": "https://www.healthmetrichub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Körperfettanteil berechnen",
+          "item": "https://www.healthmetrichub.com/de-be/koerperfettanteil-berechnen/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVBZ3JD3K"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="/assets/body-fat-language.js"></script>
+<script type="application/json" id="bf-copy">
+{
+  "example": "z. B.",
+  "waistFemale": "Miss an deiner natürlichen Taille.",
+  "waistMale": "Miss auf Höhe deines Nabels.",
+  "heightImperial": "Gib eine Körpergröße über null ein. Wenn du Fuß angibst, gib weniger als 12 Zoll ein.",
+  "heightMetric": "Gib eine Körpergröße in Zentimetern über null ein.",
+  "measurement": "Gib für {field} einen Wert über null ein.",
+  "fields": {
+    "neck": "den Halsumfang",
+    "waist": "den Taillenumfang",
+    "hip": "den Hüftumfang",
+    "weight": "das Gewicht"
+  },
+  "circumferenceFemale": "Die Summe aus Taillen- und Hüftumfang muss größer sein als der Halsumfang.",
+  "circumferenceMale": "Der Taillenumfang muss größer sein als der Halsumfang.",
+  "outOfRange": "Diese Maße ergeben eine Schätzung außerhalb des Wertebereichs. Prüfe die Einheiten und deine Maße.",
+  "bodyFat": "Geschätzter Körperfettanteil",
+  "fatMass": "Geschätzte Fettmasse",
+  "leanMass": "Geschätzte fettfreie Masse"
+}
+</script>
+<script defer src="/assets/body-fat.js"></script>
+</head>
+<body data-tool="bodyfat">
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="wordmark" href="/"><img src="/favicon-32x32.png" width="25" height="25" alt="">HealthMetricHub</a>
+    <nav aria-label="Hauptnavigation"><a class="text-link" href="/#tools">Alle Rechner <span aria-hidden="true">↘</span></a></nav>
+  </div>
+</header>
+<main class="site-wrap tool-main">
+  <nav class="breadcrumb" aria-label="Brotkrümelnavigation"><a href="/#tools">Alle Rechner</a><span aria-hidden="true">›</span><span aria-current="page">Körperfettanteil berechnen</span></nav>
+  <nav class="body-fat-languages" aria-label="Sprache des Rechners">
+    <a href="/body-fat-calculator/" lang="en" hreflang="en" data-body-fat-language="en">English</a>
+    <a href="/fr/calculateur-masse-grasse/" lang="fr" hreflang="fr" data-body-fat-language="fr">Français</a>
+    <a href="/pt-br/calculadora-percentual-de-gordura-corporal/" lang="pt-BR" hreflang="pt-BR" data-body-fat-language="pt-BR">Português (Brasil)</a>
+    <a href="/nl-be/vetpercentage-berekenen/" lang="nl-BE" hreflang="nl-BE" data-body-fat-language="nl-BE">Nederlands (België)</a>
+    <a href="/de-be/koerperfettanteil-berechnen/" lang="de-BE" hreflang="de-BE" data-body-fat-language="de-BE" aria-current="page">Deutsch (Belgien)</a>
+  </nav>
+  <div class="tool-intro has-art" style="--intro-image: url(/images/body-fat-measuring-tools.webp)">
+    <h1>Körperfettanteil berechnen</h1>
+    <p>Berechne deinen Körperfettanteil zu Hause mit einem Maßband. Gib deine Maße in Zentimetern oder Zoll ein, um eine Schätzung zu erhalten.</p>
+  </div>
+<section id="bodyfat" class="section body-fat-layout" aria-labelledby="body-fat-form-title">
+  <div class="card body-fat-card">
+    <h2 id="body-fat-form-title">Gib deine Maße ein</h2>
+    <form id="body-fat-form" novalidate>
+      <fieldset class="measure-units">
+        <legend>Einheiten</legend>
+        <div class="unit-choices">
+          <label><input type="radio" name="unit" value="in"><span>Imperial (ft, in, lb)</span></label>
+          <label><input type="radio" name="unit" value="cm" checked><span>Metrisch (cm, kg)</span></label>
+        </div>
+      </fieldset>
+      <div class="form-grid body-fat-fields">
+        <div class="form-group">
+          <label for="bf-sex">Geschlecht in der Formel</label>
+          <select id="bf-sex" name="sex">
+            <option value="male">Männlich</option>
+            <option value="female">Weiblich</option>
+          </select>
+        </div>
+        <fieldset class="form-group height-fields" id="bf-height-imperial" hidden disabled>
+          <legend>Körpergröße</legend>
+          <div class="feet-inches">
+            <label class="length-field">
+              <input type="number" id="bf-height-feet" name="heightFeet" inputmode="numeric" min="0" step="1" placeholder="5" aria-label="Körpergröße in Fuß">
+              <span class="length-suffix" aria-hidden="true">′</span>
+            </label>
+            <label class="length-field">
+              <input type="number" id="bf-height-inches" name="heightInches" inputmode="decimal" min="0" step="any" placeholder="7" aria-label="Körpergröße in Zoll" aria-describedby="bf-height-help">
+              <span class="length-suffix" aria-hidden="true">″</span>
+            </label>
+          </div>
+          <p id="bf-height-help" class="field-hint">Für die gesamte Körpergröße in Zoll lass das Feld für Fuß leer.</p>
+        </fieldset>
+        <div class="form-group" id="bf-height-metric">
+          <label for="bf-height">Körpergröße (cm)</label>
+          <input type="number" id="bf-height" name="height" inputmode="decimal" min="0" step="any" required placeholder="z. B. 170">
+        </div>
+        <div class="form-group">
+          <label for="bf-neck">Halsumfang (<span data-length-unit>cm</span>)</label>
+          <div class="length-field">
+            <input type="number" id="bf-neck" name="neck" data-measure="length" inputmode="decimal" min="0" step="any" required placeholder="z. B. 38">
+            <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bf-waist">Taillenumfang (<span data-length-unit>cm</span>)</label>
+          <div class="length-field">
+            <input type="number" id="bf-waist" name="waist" data-measure="length" inputmode="decimal" min="0" step="any" aria-describedby="bf-waist-help" required placeholder="z. B. 86">
+            <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
+          </div>
+          <p id="bf-waist-help" class="field-hint">Miss auf Höhe deines Nabels.</p>
+        </div>
+        <div class="form-group" id="bf-hip-group" hidden>
+          <label for="bf-hip">Hüftumfang (<span data-length-unit>cm</span>)</label>
+          <div class="length-field">
+            <input type="number" id="bf-hip" name="hip" data-measure="length" inputmode="decimal" min="0" step="any" placeholder="z. B. 102" disabled>
+            <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bf-weight">Gewicht (<span data-weight-unit>kg</span>) <span class="optional">optional</span></label>
+          <input type="number" id="bf-weight" name="weight" data-measure="weight" inputmode="decimal" step="any" placeholder="z. B. 73">
+        </div>
+      </div>
+      <p class="form-error" id="bf-error" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit">Körperfettanteil berechnen</button>
+    </form>
+    <div id="bf-results" class="results" tabindex="-1" aria-live="polite"></div>
+  </div>
+  <aside class="card measurement-guide" aria-labelledby="measure-guide-title">
+    <h2 id="measure-guide-title">So nimmst du Maß</h2>
+    <dl>
+      <dt>Körpergröße</dt><dd>Stell dich ohne Schuhe aufrecht hin.</dd>
+      <dt>Halsumfang</dt><dd>Lege das Maßband knapp unterhalb des Kehlkopfs an, ohne es festzuziehen.</dd>
+      <dt>Taillenumfang</dt><dd>Miss für die Männerformel auf Nabelhöhe und für die Frauenformel an der natürlichen Taille. Halte das Maßband waagerecht und atme normal.</dd>
+      <dt>Hüftumfang</dt><dd>Miss für die Frauenformel an der breitesten Stelle deiner Hüfte.</dd>
+    </dl>
+    <a href="#body-fat-method">Methode und Quellen <span aria-hidden="true">↓</span></a>
+  </aside>
+</section>
+
+<section class="card method" id="body-fat-method" aria-labelledby="body-fat-method-title">
+  <h2 id="body-fat-method-title">Wie berechnet man den Körperfettanteil zu Hause?</h2>
+  <section class="body-fat-example" id="body-fat-example" aria-labelledby="body-fat-example-title">
+    <h3 id="body-fat-example-title">Probiere ein Rechenbeispiel aus</h3>
+    <dl class="body-fat-example-measurements">
+      <div><dt>Körpergröße</dt><dd>170,18 cm</dd></div>
+      <div><dt>Halsumfang</dt><dd>38,1 cm</dd></div>
+      <div><dt>Taille am Nabel</dt><dd>86,36 cm</dd></div>
+    </dl>
+    <p>Mit diesen Maßen ergibt die Männerformel einen geschätzten <strong>Körperfettanteil von 18,7 %</strong>.</p>
+    <button class="btn btn-secondary" id="bf-load-example" type="button" hidden>Beispiel laden</button>
+  </section>
+  <p>Dieser Rechner verwendet die Umfangsformeln, die Hodgdon und Beckett 1984 veröffentlicht haben. Er rechnet deine Maße in Zentimeter um und schätzt deinen Körperfettanteil anhand deiner Größe und der erforderlichen Umfänge. Wenn du dein Gewicht angibst, schätzt er auch Fettmasse und fettfreie Masse.</p>
+  <p>Das Ergebnis ist eine Schätzung für Erwachsene. Wie genau sie deine Körperzusammensetzung abbildet, hängt von der Messung und der Bevölkerungsgruppe ab, anhand derer die Formeln entwickelt wurden. Miss für Vergleiche im Zeitverlauf an denselben Stellen und unter ähnlichen Bedingungen.</p>
+  <ul class="method-sources">
+    <li><a href="https://archive.org/details/DTIC_ADA143890">Hodgdon &amp; Beckett, Männerformel (NHRC 84-11)</a></li>
+    <li><a href="https://archive.org/details/DTIC_ADA146456">Hodgdon &amp; Beckett, Frauenformel (NHRC 84-29)</a></li>
+  </ul>
+</section>
+  <section class="related-tools" aria-labelledby="related-tools-title">
+    <h2 id="related-tools-title">Weitere Rechner</h2>
+    <ul>
+      <li><a href="/bmi-calculator/">BMI-Rechner <span aria-hidden="true">→</span></a></li>
+      <li><a href="/weight-tracker/">Gewichtsverlauf <span aria-hidden="true">→</span></a></li>
+      <li><a href="/tdee-calculator/">Kalorienverbrauch berechnen <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-wrap footer-inner">
+    <a class="wordmark" href="/">HealthMetricHub</a>
+    <p>Diese Schätzungen dienen der allgemeinen Information. Wende dich für eine persönliche Gesundheitsberatung an eine qualifizierte medizinische Fachkraft.</p>
+  </div>
+</footer>
+</body>
+</html>

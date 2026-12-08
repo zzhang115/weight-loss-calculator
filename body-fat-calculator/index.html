@@ -14,6 +14,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <link rel="canonical" href="https://www.healthmetrichub.com/body-fat-calculator/">
+<link rel="alternate" hreflang="en" href="https://www.healthmetrichub.com/body-fat-calculator/">
+<link rel="alternate" hreflang="fr" href="https://www.healthmetrichub.com/fr/calculateur-masse-grasse/">
+<link rel="alternate" hreflang="fr-CA" href="https://www.healthmetrichub.com/fr/calculateur-masse-grasse/">
+<link rel="alternate" hreflang="fr-BE" href="https://www.healthmetrichub.com/fr/calculateur-masse-grasse/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.healthmetrichub.com/pt-br/calculadora-percentual-de-gordura-corporal/">
+<link rel="alternate" hreflang="nl-BE" href="https://www.healthmetrichub.com/nl-be/vetpercentage-berekenen/">
+<link rel="alternate" hreflang="de-BE" href="https://www.healthmetrichub.com/de-be/koerperfettanteil-berechnen/">
+<link rel="alternate" hreflang="x-default" href="https://www.healthmetrichub.com/body-fat-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HealthMetricHub">
 <meta property="og:title" content="Body Fat Percentage Calculator | HealthMetricHub">
@@ -66,6 +74,7 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVBZ3JD3K"></script>
 <script defer src="/assets/analytics.js"></script>
+<script defer src="/assets/body-fat-language.js"></script>
 <script defer src="/assets/body-fat.js"></script>
 </head>
 <body data-tool="bodyfat">
@@ -77,6 +86,14 @@
 </header>
 <main class="site-wrap tool-main">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/#tools">All calculators</a><span aria-hidden="true">›</span><span aria-current="page">Body Fat Percentage Calculator</span></nav>
+  <nav class="body-fat-languages" aria-label="Calculator language">
+    <a href="/body-fat-calculator/" lang="en" hreflang="en" data-body-fat-language="en" aria-current="page">English</a>
+    <a href="/fr/calculateur-masse-grasse/" lang="fr" hreflang="fr" data-body-fat-language="fr">Français</a>
+    <a href="/pt-br/calculadora-percentual-de-gordura-corporal/" lang="pt-BR" hreflang="pt-BR" data-body-fat-language="pt-BR">Português (Brasil)</a>
+    <a href="/nl-be/vetpercentage-berekenen/" lang="nl-BE" hreflang="nl-BE" data-body-fat-language="nl-BE">Nederlands (België)</a>
+    <a href="/de-be/koerperfettanteil-berechnen/" lang="de-BE" hreflang="de-BE" data-body-fat-language="de-BE">Deutsch (Belgien)</a>
+  </nav>
+  <div class="body-fat-language-suggestion" data-body-fat-language-suggestion aria-live="polite" hidden></div>
   <div class="tool-intro has-art" style="--intro-image: url(/images/body-fat-measuring-tools.webp)">
     <h1>Body Fat Percentage Calculator</h1>
     <p>Calculate your body fat percentage at home with a tape measure. Enter your measurements in inches or centimeters to get an estimate.</p>

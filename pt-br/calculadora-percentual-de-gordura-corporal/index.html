@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de percentual de gordura corporal | HealthMetricHub</title>
+<meta name="description" content="Estime seu percentual de gordura corporal com uma fita métrica. Informe seu peso para estimar a massa de gordura e a massa livre de gordura.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="canonical" href="https://www.healthmetrichub.com/pt-br/calculadora-percentual-de-gordura-corporal/">
+<link rel="alternate" hreflang="en" href="https://www.healthmetrichub.com/body-fat-calculator/">
+<link rel="alternate" hreflang="fr" href="https://www.healthmetrichub.com/fr/calculateur-masse-grasse/">
+<link rel="alternate" hreflang="fr-CA" href="https://www.healthmetrichub.com/fr/calculateur-masse-grasse/">
+<link rel="alternate" hreflang="fr-BE" href="https://www.healthmetrichub.com/fr/calculateur-masse-grasse/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.healthmetrichub.com/pt-br/calculadora-percentual-de-gordura-corporal/">
+<link rel="alternate" hreflang="nl-BE" href="https://www.healthmetrichub.com/nl-be/vetpercentage-berekenen/">
+<link rel="alternate" hreflang="de-BE" href="https://www.healthmetrichub.com/de-be/koerperfettanteil-berechnen/">
+<link rel="alternate" hreflang="x-default" href="https://www.healthmetrichub.com/body-fat-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HealthMetricHub">
+<meta property="og:title" content="Calculadora de percentual de gordura corporal | HealthMetricHub">
+<meta property="og:description" content="Estime seu percentual de gordura corporal com uma fita métrica. Informe seu peso para estimar a massa de gordura e a massa livre de gordura.">
+<meta property="og:url" content="https://www.healthmetrichub.com/pt-br/calculadora-percentual-de-gordura-corporal/">
+<meta property="og:image" content="https://www.healthmetrichub.com/images/body-fat-measuring-tools.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Uma fita métrica, uma calculadora e um caderno sobre uma mesa">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de percentual de gordura corporal",
+      "url": "https://www.healthmetrichub.com/pt-br/calculadora-percentual-de-gordura-corporal/",
+      "description": "Estime seu percentual de gordura corporal com uma fita métrica. Informe seu peso para estimar a massa de gordura e a massa livre de gordura.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "pt-BR",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Navegação estruturalList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HealthMetricHub",
+          "item": "https://www.healthmetrichub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Calculadora de percentual de gordura corporal",
+          "item": "https://www.healthmetrichub.com/pt-br/calculadora-percentual-de-gordura-corporal/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVBZ3JD3K"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="/assets/body-fat-language.js"></script>
+<script type="application/json" id="bf-copy">
+{
+  "example": "ex.",
+  "waistFemale": "Meça na cintura natural.",
+  "waistMale": "Meça na altura do umbigo.",
+  "heightImperial": "Informe uma altura maior que zero. Se preencher o campo de pés, informe menos de 12 polegadas.",
+  "heightMetric": "Informe uma altura em centímetros maior que zero.",
+  "measurement": "Informe um valor maior que zero para {field}.",
+  "fields": {
+    "neck": "o pescoço",
+    "waist": "a cintura",
+    "hip": "o quadril",
+    "weight": "o peso"
+  },
+  "circumferenceFemale": "A soma das circunferências da cintura e do quadril deve ser maior que a circunferência do pescoço.",
+  "circumferenceMale": "A circunferência da cintura deve ser maior que a circunferência do pescoço.",
+  "outOfRange": "Essas medidas produziram uma estimativa fora da faixa da calculadora. Confira as unidades e as medidas.",
+  "bodyFat": "Percentual de gordura estimado",
+  "fatMass": "Massa de gordura estimada",
+  "leanMass": "Massa livre de gordura estimada"
+}
+</script>
+<script defer src="/assets/body-fat.js"></script>
+</head>
+<body data-tool="bodyfat">
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="wordmark" href="/"><img src="/favicon-32x32.png" width="25" height="25" alt="">HealthMetricHub</a>
+    <nav aria-label="Navegação principal"><a class="text-link" href="/#tools">Todas as calculadoras <span aria-hidden="true">↘</span></a></nav>
+  </div>
+</header>
+<main class="site-wrap tool-main">
+  <nav class="breadcrumb" aria-label="Navegação estrutural"><a href="/#tools">Todas as calculadoras</a><span aria-hidden="true">›</span><span aria-current="page">Calculadora de percentual de gordura corporal</span></nav>
+  <nav class="body-fat-languages" aria-label="Idioma da calculadora">
+    <a href="/body-fat-calculator/" lang="en" hreflang="en" data-body-fat-language="en">English</a>
+    <a href="/fr/calculateur-masse-grasse/" lang="fr" hreflang="fr" data-body-fat-language="fr">Français</a>
+    <a href="/pt-br/calculadora-percentual-de-gordura-corporal/" lang="pt-BR" hreflang="pt-BR" data-body-fat-language="pt-BR" aria-current="page">Português (Brasil)</a>
+    <a href="/nl-be/vetpercentage-berekenen/" lang="nl-BE" hreflang="nl-BE" data-body-fat-language="nl-BE">Nederlands (België)</a>
+    <a href="/de-be/koerperfettanteil-berechnen/" lang="de-BE" hreflang="de-BE" data-body-fat-language="de-BE">Deutsch (Belgien)</a>
+  </nav>
+  <div class="tool-intro has-art" style="--intro-image: url(/images/body-fat-measuring-tools.webp)">
+    <h1>Calculadora de percentual de gordura corporal</h1>
+    <p>Calcule seu percentual de gordura corporal em casa com uma fita métrica. Informe suas medidas em centímetros ou polegadas para obter uma estimativa.</p>
+  </div>
+<section id="bodyfat" class="section body-fat-layout" aria-labelledby="body-fat-form-title">
+  <div class="card body-fat-card">
+    <h2 id="body-fat-form-title">Informe suas medidas</h2>
+    <form id="body-fat-form" novalidate>
+      <fieldset class="measure-units">
+        <legend>Unidades</legend>
+        <div class="unit-choices">
+          <label><input type="radio" name="unit" value="in"><span>Imperial (ft, in, lb)</span></label>
+          <label><input type="radio" name="unit" value="cm" checked><span>Métrico (cm, kg)</span></label>
+        </div>
+      </fieldset>
+      <div class="form-grid body-fat-fields">
+        <div class="form-group">
+          <label for="bf-sex">Sexo usado na fórmula</label>
+          <select id="bf-sex" name="sex">
+            <option value="male">Masculino</option>
+            <option value="female">Feminino</option>
+          </select>
+        </div>
+        <fieldset class="form-group height-fields" id="bf-height-imperial" hidden disabled>
+          <legend>Altura</legend>
+          <div class="feet-inches">
+            <label class="length-field">
+              <input type="number" id="bf-height-feet" name="heightFeet" inputmode="numeric" min="0" step="1" placeholder="5" aria-label="Altura em pés">
+              <span class="length-suffix" aria-hidden="true">′</span>
+            </label>
+            <label class="length-field">
+              <input type="number" id="bf-height-inches" name="heightInches" inputmode="decimal" min="0" step="any" placeholder="7" aria-label="Altura em polegadas" aria-describedby="bf-height-help">
+              <span class="length-suffix" aria-hidden="true">″</span>
+            </label>
+          </div>
+          <p id="bf-height-help" class="field-hint">Para informar a altura só em polegadas, deixe o campo de pés em branco.</p>
+        </fieldset>
+        <div class="form-group" id="bf-height-metric">
+          <label for="bf-height">Altura (cm)</label>
+          <input type="number" id="bf-height" name="height" inputmode="decimal" min="0" step="any" required placeholder="ex. 170">
+        </div>
+        <div class="form-group">
+          <label for="bf-neck">Pescoço (<span data-length-unit>cm</span>)</label>
+          <div class="length-field">
+            <input type="number" id="bf-neck" name="neck" data-measure="length" inputmode="decimal" min="0" step="any" required placeholder="ex. 38">
+            <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bf-waist">Cintura (<span data-length-unit>cm</span>)</label>
+          <div class="length-field">
+            <input type="number" id="bf-waist" name="waist" data-measure="length" inputmode="decimal" min="0" step="any" aria-describedby="bf-waist-help" required placeholder="ex. 86">
+            <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
+          </div>
+          <p id="bf-waist-help" class="field-hint">Meça na altura do umbigo.</p>
+        </div>
+        <div class="form-group" id="bf-hip-group" hidden>
+          <label for="bf-hip">Quadril (<span data-length-unit>cm</span>)</label>
+          <div class="length-field">
+            <input type="number" id="bf-hip" name="hip" data-measure="length" inputmode="decimal" min="0" step="any" placeholder="ex. 102" disabled>
+            <span class="length-suffix" data-inch-symbol aria-hidden="true" hidden>″</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bf-weight">Peso (<span data-weight-unit>kg</span>) <span class="optional">opcional</span></label>
+          <input type="number" id="bf-weight" name="weight" data-measure="weight" inputmode="decimal" step="any" placeholder="ex. 73">
+        </div>
+      </div>
+      <p class="form-error" id="bf-error" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit">Calcular gordura corporal</button>
+    </form>
+    <div id="bf-results" class="results" tabindex="-1" aria-live="polite"></div>
+  </div>
+  <aside class="card measurement-guide" aria-labelledby="measure-guide-title">
+    <h2 id="measure-guide-title">Como tirar as medidas</h2>
+    <dl>
+      <dt>Altura</dt><dd>Fique em pé, com a postura ereta e sem calçados.</dd>
+      <dt>Pescoço</dt><dd>Passe a fita logo abaixo da laringe, sem apertar.</dd>
+      <dt>Cintura</dt><dd>Na fórmula masculina, meça na altura do umbigo. Na fórmula feminina, meça na cintura natural. Mantenha a fita na horizontal e respire normalmente.</dd>
+      <dt>Quadril</dt><dd>Para a fórmula feminina, meça a parte mais larga do quadril.</dd>
+    </dl>
+    <a href="#body-fat-method">Método e fontes <span aria-hidden="true">↓</span></a>
+  </aside>
+</section>
+
+<section class="card method" id="body-fat-method" aria-labelledby="body-fat-method-title">
+  <h2 id="body-fat-method-title">Como calcular o percentual de gordura corporal em casa</h2>
+  <section class="body-fat-example" id="body-fat-example" aria-labelledby="body-fat-example-title">
+    <h3 id="body-fat-example-title">Teste um exemplo de cálculo</h3>
+    <dl class="body-fat-example-measurements">
+      <div><dt>Altura</dt><dd>170,18 cm</dd></div>
+      <div><dt>Pescoço</dt><dd>38,1 cm</dd></div>
+      <div><dt>Cintura no umbigo</dt><dd>86,36 cm</dd></div>
+    </dl>
+    <p>Com essas medidas, a fórmula masculina estima <strong>18,7% de gordura corporal</strong>.</p>
+    <button class="btn btn-secondary" id="bf-load-example" type="button" hidden>Carregar exemplo</button>
+  </section>
+  <p>A calculadora usa as equações de circunferência publicadas por Hodgdon e Beckett em 1984. Ela converte as medidas em centímetros e estima o percentual de gordura com base na altura e nas circunferências solicitadas. Se você informar seu peso, ela também estima a massa de gordura e a massa livre de gordura.</p>
+  <p>O resultado é uma estimativa para adultos. A precisão depende de como as medidas são tiradas e da população usada para desenvolver as equações. Para comparar resultados ao longo do tempo, meça os mesmos pontos em condições semelhantes.</p>
+  <ul class="method-sources">
+    <li><a href="https://archive.org/details/DTIC_ADA143890">Hodgdon &amp; Beckett, fórmula masculina (NHRC 84-11)</a></li>
+    <li><a href="https://archive.org/details/DTIC_ADA146456">Hodgdon &amp; Beckett, fórmula feminina (NHRC 84-29)</a></li>
+  </ul>
+</section>
+  <section class="related-tools" aria-labelledby="related-tools-title">
+    <h2 id="related-tools-title">Calculadoras relacionadas</h2>
+    <ul>
+      <li><a href="/bmi-calculator/">Calculadora de IMC <span aria-hidden="true">→</span></a></li>
+      <li><a href="/weight-tracker/">Registro de peso <span aria-hidden="true">→</span></a></li>
+      <li><a href="/tdee-calculator/">Calculadora de gasto calórico <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-wrap footer-inner">
+    <a class="wordmark" href="/">HealthMetricHub</a>
+    <p>Estas estimativas têm finalidade informativa. Para orientações de saúde personalizadas, consulte um profissional de saúde qualificado.</p>
+  </div>
+</footer>
+</body>
+</html>
