@@ -100,23 +100,45 @@
             <option value="female">Female</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="bf-height">Height (<span data-height-unit>ft/in</span>)</label>
-          <input type="text" id="bf-height" name="height" data-measure="length" inputmode="text" required aria-describedby="bf-height-help" placeholder="e.g. 5′7″">
-          <p id="bf-height-help" class="field-hint">Or enter total inches.</p>
+        <fieldset class="form-group height-fields" id="bf-height-imperial">
+          <legend>Height</legend>
+          <div class="feet-inches">
+            <label class="length-field">
+              <input type="number" id="bf-height-feet" name="heightFeet" inputmode="numeric" min="0" step="1" placeholder="5" aria-label="Height in feet">
+              <span class="length-suffix" aria-hidden="true">′</span>
+            </label>
+            <label class="length-field">
+              <input type="number" id="bf-height-inches" name="heightInches" inputmode="decimal" min="0" step="any" placeholder="7" aria-label="Height in inches" aria-describedby="bf-height-help">
+              <span class="length-suffix" aria-hidden="true">″</span>
+            </label>
+          </div>
+          <p id="bf-height-help" class="field-hint">For total inches, leave feet blank.</p>
+        </fieldset>
+        <div class="form-group" id="bf-height-metric" hidden>
+          <label for="bf-height">Height (cm)</label>
+          <input type="number" id="bf-height" name="height" inputmode="decimal" min="0" step="any" required disabled placeholder="e.g. 170">
         </div>
         <div class="form-group">
           <label for="bf-neck">Neck (<span data-length-unit>in</span>)</label>
-          <input type="text" id="bf-neck" name="neck" data-measure="length" inputmode="text" required placeholder="e.g. 15">
+          <div class="length-field">
+            <input type="number" id="bf-neck" name="neck" data-measure="length" inputmode="decimal" min="0" step="any" required placeholder="e.g. 15">
+            <span class="length-suffix" data-inch-symbol aria-hidden="true">″</span>
+          </div>
         </div>
         <div class="form-group">
           <label for="bf-waist">Waist (<span data-length-unit>in</span>)</label>
-          <input type="text" id="bf-waist" name="waist" data-measure="length" inputmode="text" aria-describedby="bf-waist-help" required placeholder="e.g. 34">
+          <div class="length-field">
+            <input type="number" id="bf-waist" name="waist" data-measure="length" inputmode="decimal" min="0" step="any" aria-describedby="bf-waist-help" required placeholder="e.g. 34">
+            <span class="length-suffix" data-inch-symbol aria-hidden="true">″</span>
+          </div>
           <p id="bf-waist-help" class="field-hint">Measure around your navel.</p>
         </div>
         <div class="form-group" id="bf-hip-group" hidden>
           <label for="bf-hip">Hips (<span data-length-unit>in</span>)</label>
-          <input type="text" id="bf-hip" name="hip" data-measure="length" inputmode="text" placeholder="e.g. 40" disabled>
+          <div class="length-field">
+            <input type="number" id="bf-hip" name="hip" data-measure="length" inputmode="decimal" min="0" step="any" placeholder="e.g. 40" disabled>
+            <span class="length-suffix" data-inch-symbol aria-hidden="true">″</span>
+          </div>
         </div>
         <div class="form-group">
           <label for="bf-weight">Weight (<span data-weight-unit>lb</span>) <span class="optional">optional</span></label>

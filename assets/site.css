@@ -437,6 +437,37 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 .body-fat-fields .form-group { min-width: 0; }
 
+.height-fields { border: 0; margin: 0; padding: 0; }
+
+.height-fields legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--gray2);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.feet-inches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.length-field { position: relative; display: block; min-width: 0; }
+.body-fat-fields .length-field input { appearance: textfield; }
+.length-field input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.length-field:has(.length-suffix:not([hidden])) input { padding-inline-end: 26px; }
+
+.length-suffix {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-37%);
+  color: var(--muted);
+  font: 700 1.35rem/1 system-ui, sans-serif;
+  pointer-events: none;
+}
+
 .field-hint, .optional { color: var(--muted); font-size: .77rem; font-weight: 500; }
 
 .form-error {

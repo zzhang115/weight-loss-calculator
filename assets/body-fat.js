@@ -2,17 +2,20 @@ const bodyFatForm = document.getElementById('body-fat-form');
 const measurementInputs = Array.from(bodyFatForm.querySelectorAll('[data-measure]'));
 const bodyFatError = document.getElementById('bf-error');
 const bodyFatResults = document.getElementById('bf-results');
-const heightHelp = document.getElementById('bf-height-help');
+const imperialHeightGroup = document.getElementById('bf-height-imperial');
+const metricHeightGroup = document.getElementById('bf-height-metric');
+const { height, heightFeet, heightInches } = bodyFatForm.elements;
 const waistHelp = document.getElementById('bf-waist-help');
 const hipGroup = document.getElementById('bf-hip-group');
 const convertedValues = new WeakMap();
 const poundsToKilograms = 0.45359237;
 const inchesToCentimeters = 2.54;
 const examples = {
-  in: { height: '5′7″', neck: 15, waist: 34, hip: 40, weight: 160 },
-  cm: { height: 170, neck: 38, waist: 86, hip: 102, weight: 73 },
+  in: { neck: 15, waist: 34, hip: 40, weight: 160 },
+  cm: { neck: 38, waist: 86, hip: 102, weight: 73 },
 };
 let inputUnit = bodyFatForm.elements.unit.value;
+let exactImperialHeight;
 
 function imperialLengthInInches(value) {
   const text = value.trim();
@@ -27,8 +30,40 @@ function imperialLengthInInches(value) {
 
 function measurementValue(input) {
   const converted = convertedValues.get(input);
-  if (converted?.displayed === input.value) return converted.exact;
-  return input.type === 'text' ? imperialLengthInInches(input.value) : input.valueAsNumber;
+  return converted?.displayed === input.value ? converted.exact : input.valueAsNumber;
+}
+
+function setConvertedValue(input, value) {
+  if (!Number.isFinite(value)) {
+    input.value = '';
+    convertedValues.delete(input);
+    return;
+  }
+  input.value = Number(value.toFixed(2));
+  convertedValues.set(input, { displayed: input.value, exact: value });
+}
+
+function readImperialHeight() {
+  if (exactImperialHeight !== undefined) return exactImperialHeight;
+  if ((!heightFeet.value && !heightInches.value) || heightFeet.validity.badInput || heightInches.validity.badInput) return NaN;
+
+  const feet = heightFeet.value ? heightFeet.valueAsNumber : 0;
+  const inches = heightInches.value ? heightInches.valueAsNumber : 0;
+  if (!Number.isInteger(feet) || feet < 0 || inches < 0 || (heightFeet.value && inches >= 12)) return NaN;
+  return feet * 12 + inches;
+}
+
+function setImperialHeight(inches) {
+  if (!Number.isFinite(inches) || inches < 0) {
+    heightFeet.value = '';
+    heightInches.value = '';
+    exactImperialHeight = undefined;
+    return;
+  }
+  const displayed = Number(inches.toFixed(2));
+  heightFeet.value = Math.floor(displayed / 12);
+  heightInches.value = Number((displayed % 12).toFixed(2));
+  exactImperialHeight = inches;
 }
 
 function updateBodyFatFields() {
@@ -41,30 +76,27 @@ function updateBodyFatFields() {
 
 function updateBodyFatUnits(nextUnit) {
   const useMetric = nextUnit === 'cm';
+  if (useMetric) setConvertedValue(height, readImperialHeight() * inchesToCentimeters);
+  else setImperialHeight(measurementValue(height) / inchesToCentimeters);
+  metricHeightGroup.hidden = !useMetric;
+  height.disabled = !useMetric;
+  imperialHeightGroup.hidden = useMetric;
+  imperialHeightGroup.disabled = useMetric;
+
   for (const input of measurementInputs) {
     const value = measurementValue(input);
-    const isLength = input.dataset.measure === 'length';
-    if (isLength) {
-      input.type = useMetric ? 'number' : 'text';
-      input.inputMode = useMetric ? 'decimal' : 'text';
-      if (useMetric) input.step = 'any';
-      else input.removeAttribute('step');
-    }
     if (Number.isFinite(value)) {
-      const factor = isLength ? inchesToCentimeters : poundsToKilograms;
-      const converted = useMetric ? value * factor : value / factor;
-      input.value = Number(converted.toFixed(2));
-      convertedValues.set(input, { displayed: input.value, exact: converted });
+      const factor = input.dataset.measure === 'length' ? inchesToCentimeters : poundsToKilograms;
+      setConvertedValue(input, useMetric ? value * factor : value / factor);
     }
     input.placeholder = 'e.g. ' + examples[nextUnit][input.name];
   }
   for (const label of bodyFatForm.querySelectorAll('[data-length-unit]')) {
     label.textContent = nextUnit;
   }
-  bodyFatForm.querySelector('[data-height-unit]').textContent = useMetric ? 'cm' : 'ft/in';
-  heightHelp.hidden = useMetric;
-  if (useMetric) bodyFatForm.elements.height.removeAttribute('aria-describedby');
-  else bodyFatForm.elements.height.setAttribute('aria-describedby', heightHelp.id);
+  for (const suffix of bodyFatForm.querySelectorAll('[data-inch-symbol]')) {
+    suffix.hidden = useMetric;
+  }
   bodyFatForm.querySelector('[data-weight-unit]').textContent = useMetric ? 'kg' : 'lb';
   inputUnit = nextUnit;
 }
@@ -83,8 +115,28 @@ function reportBodyFatError(message, input) {
 
 bodyFatForm.addEventListener('input', event => {
   convertedValues.delete(event.target);
+  if (event.target === heightFeet || event.target === heightInches) exactImperialHeight = undefined;
   clearBodyFatOutput();
 });
+
+bodyFatForm.addEventListener('paste', event => {
+  const input = event.target;
+  const imperialHeight = input === heightFeet || input === heightInches;
+  if (inputUnit !== 'in' || (!imperialHeight && input.dataset.measure !== 'length')) return;
+  const text = event.clipboardData?.getData('text/plain') ?? '';
+  if (!/['‘’′"“”″]|(?:ft|in)\b/i.test(text)) return;
+
+  const inches = imperialLengthInInches(text);
+  if (!Number.isFinite(inches) || inches < 0) return;
+  event.preventDefault();
+  if (imperialHeight) setImperialHeight(inches);
+  else {
+    input.value = inches;
+    convertedValues.delete(input);
+  }
+  clearBodyFatOutput();
+});
+
 bodyFatForm.addEventListener('change', event => {
   if (event.target.name === 'unit' && event.target.value !== inputUnit) {
     updateBodyFatUnits(event.target.value);
@@ -96,7 +148,17 @@ bodyFatForm.addEventListener('submit', event => {
   event.preventDefault();
   clearBodyFatOutput();
 
-  const { height, neck, waist, hip, sex, weight } = bodyFatForm.elements;
+  const { neck, waist, hip, sex, weight } = bodyFatForm.elements;
+  const imperial = inputUnit === 'in';
+  const heightValue = imperial ? readImperialHeight() : measurementValue(height);
+  if (!Number.isFinite(heightValue) || heightValue <= 0) {
+    const message = imperial
+      ? 'Enter a positive height. With feet filled in, use fewer than 12 inches.'
+      : 'Enter a positive height in centimeters.';
+    reportBodyFatError(message, imperial ? heightFeet : height);
+    return;
+  }
+
   const female = sex.value === 'female';
   const invalid = measurementInputs.find(input => {
     if (input.disabled || (!input.required && !input.value && !input.validity.badInput)) return false;
@@ -104,10 +166,7 @@ bodyFatForm.addEventListener('submit', event => {
     return !Number.isFinite(value) || value <= 0;
   });
   if (invalid) {
-    const message = invalid === height && inputUnit === 'in'
-      ? 'Enter a positive height such as 5′7″ or 67 inches.'
-      : 'Enter a positive measurement for ' + invalid.name + '.';
-    reportBodyFatError(message, invalid);
+    reportBodyFatError('Enter a positive measurement for ' + invalid.name + '.', invalid);
     return;
   }
 
@@ -120,8 +179,8 @@ bodyFatForm.addEventListener('submit', event => {
     return;
   }
 
-  const lengthScale = inputUnit === 'in' ? inchesToCentimeters : 1;
-  const heightLog = Math.log10(measurementValue(height) * lengthScale);
+  const lengthScale = imperial ? inchesToCentimeters : 1;
+  const heightLog = Math.log10(heightValue * lengthScale);
   const circumferenceLog = Math.log10(circumference * lengthScale);
   // Hodgdon and Beckett circumference equations use centimeters.
   const density = female
