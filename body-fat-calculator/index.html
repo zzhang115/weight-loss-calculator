@@ -79,7 +79,7 @@
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/#tools">All calculators</a><span aria-hidden="true">›</span><span aria-current="page">Body Fat Percentage Calculator</span></nav>
   <div class="tool-intro has-art" style="--intro-image: url(/images/body-fat-measuring-tools.webp)">
     <h1>Body Fat Percentage Calculator</h1>
-    <p>Estimate your body fat with a tape measure. Use inches or centimeters and add your weight to estimate fat mass and fat-free mass.</p>
+    <p>Calculate your body fat percentage at home with a tape measure. Enter your measurements in inches or centimeters to get an estimate.</p>
   </div>
 <section id="bodyfat" class="section body-fat-layout" aria-labelledby="body-fat-form-title">
   <div class="card body-fat-card">
@@ -148,7 +148,7 @@
       <p class="form-error" id="bf-error" role="alert" hidden></p>
       <button class="btn btn-primary" type="submit">Calculate body fat</button>
     </form>
-    <div id="bf-results" class="results" aria-live="polite"></div>
+    <div id="bf-results" class="results" tabindex="-1" aria-live="polite"></div>
   </div>
   <aside class="card measurement-guide" aria-labelledby="measure-guide-title">
     <h2 id="measure-guide-title">How to measure</h2>
@@ -164,6 +164,16 @@
 
 <section class="card method" id="body-fat-method" aria-labelledby="body-fat-method-title">
   <h2 id="body-fat-method-title">How to calculate body fat percentage at home</h2>
+  <section class="body-fat-example" id="body-fat-example" aria-labelledby="body-fat-example-title">
+    <h3 id="body-fat-example-title">Try a worked example</h3>
+    <dl class="body-fat-example-measurements">
+      <div><dt>Height</dt><dd>5′ 7″</dd></div>
+      <div><dt>Neck</dt><dd>15″</dd></div>
+      <div><dt>Waist at navel</dt><dd>34″</dd></div>
+    </dl>
+    <p>The male equation estimates <strong>18.7% body fat</strong> with these measurements.</p>
+    <button class="btn btn-secondary" id="bf-load-example" type="button" hidden>Load example</button>
+  </section>
   <p>This calculator uses the classic circumference equations published by Hodgdon and Beckett in 1984. It converts your measurements to centimeters and estimates body fat from height and the required circumferences. If you enter body weight, it also estimates fat mass and fat-free mass.</p>
   <p>The result is an estimate for adults. Measurements and the population used to develop the equations affect how closely it reflects individual body composition. For comparisons over time, measure at the same locations under similar conditions.</p>
   <ul class="method-sources">

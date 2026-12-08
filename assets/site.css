@@ -494,6 +494,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .measurement-guide a { display: inline-block; margin-top: 13px; font-size: .86rem; font-weight: 800; }
 .method-sources { padding-left: 1.1rem; margin-top: 10px; }
 
+.body-fat-example {
+  margin-block: 12px 16px;
+  padding: clamp(12px, 2.4vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f0f5ef;
+}
+
+.body-fat-example h3 { font-size: 1.05rem; }
+
+.body-fat-example-measurements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-block: 8px 11px;
+}
+
+.body-fat-example-measurements dt { color: var(--muted); font-size: .8rem; }
+.body-fat-example-measurements dd { font-weight: 800; }
+.body-fat-example .btn { min-height: 44px; margin-top: 12px; }
+
 .not-found { padding-block: 45px; }
 .not-found p { margin-block: 10px 16px; }
 

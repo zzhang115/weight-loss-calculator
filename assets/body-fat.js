@@ -2,6 +2,7 @@ const bodyFatForm = document.getElementById('body-fat-form');
 const measurementInputs = Array.from(bodyFatForm.querySelectorAll('[data-measure]'));
 const bodyFatError = document.getElementById('bf-error');
 const bodyFatResults = document.getElementById('bf-results');
+const loadExample = document.getElementById('bf-load-example');
 const imperialHeightGroup = document.getElementById('bf-height-imperial');
 const metricHeightGroup = document.getElementById('bf-height-metric');
 const { height, heightFeet, heightInches } = bodyFatForm.elements;
@@ -205,3 +206,26 @@ bodyFatForm.addEventListener('submit', event => {
 });
 
 updateBodyFatFields();
+
+if (loadExample) {
+  loadExample.addEventListener('click', () => {
+    const { neck, waist, sex, weight } = bodyFatForm.elements;
+    const imperial = inputUnit === 'in';
+    const scale = imperial ? 1 : inchesToCentimeters;
+    const exampleHeightInches = 5 * 12 + 7;
+
+    if (imperial) setImperialHeight(exampleHeightInches);
+    else setConvertedValue(height, exampleHeightInches * scale);
+    setConvertedValue(neck, 15 * scale);
+    setConvertedValue(waist, 34 * scale);
+    weight.value = '';
+    convertedValues.delete(weight);
+    sex.value = 'male';
+    updateBodyFatFields();
+
+    bodyFatForm.requestSubmit();
+    bodyFatResults.focus({ preventScroll: true });
+    bodyFatResults.scrollIntoView({ block: 'center' });
+  });
+  loadExample.hidden = false;
+}
