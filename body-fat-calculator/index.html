@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body Fat Percentage Calculator | HealthMetricHub</title>
+<meta name="description" content="Estimate your body fat with a tape measure. Use inches or centimeters and add your weight to estimate fat mass and fat-free mass.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="canonical" href="https://www.healthmetrichub.com/body-fat-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HealthMetricHub">
+<meta property="og:title" content="Body Fat Percentage Calculator | HealthMetricHub">
+<meta property="og:description" content="Estimate your body fat with a tape measure. Use inches or centimeters and add your weight to estimate fat mass and fat-free mass.">
+<meta property="og:url" content="https://www.healthmetrichub.com/body-fat-calculator/">
+<meta property="og:image" content="https://www.healthmetrichub.com/images/body-fat-tape.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="A teal measuring tape on a folded cotton towel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Body Fat Percentage Calculator",
+      "url": "https://www.healthmetrichub.com/body-fat-calculator/",
+      "description": "Estimate your body fat with a tape measure. Use inches or centimeters and add your weight to estimate fat mass and fat-free mass.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HealthMetricHub",
+          "item": "https://www.healthmetrichub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Body Fat Percentage Calculator",
+          "item": "https://www.healthmetrichub.com/body-fat-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVBZ3JD3K"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="/assets/body-fat.js"></script>
+</head>
+<body data-tool="bodyfat">
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="wordmark" href="/"><img src="/favicon-32x32.png" width="25" height="25" alt="">HealthMetricHub</a>
+    <nav aria-label="Main navigation"><a class="text-link" href="/#tools">All calculators <span aria-hidden="true">↘</span></a></nav>
+  </div>
+</header>
+<main class="site-wrap tool-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/#tools">All calculators</a><span aria-hidden="true">›</span><span aria-current="page">Body Fat Percentage Calculator</span></nav>
+  <div class="tool-intro has-art" style="--intro-image: url(/images/body-fat-tape.webp)">
+    <h1>Body Fat Percentage Calculator</h1>
+    <p>Estimate your body fat with a tape measure. Use inches or centimeters and add your weight to estimate fat mass and fat-free mass.</p>
+  </div>
+<section id="bodyfat" class="section body-fat-layout" aria-labelledby="body-fat-form-title">
+  <div class="card body-fat-card">
+    <h2 id="body-fat-form-title">Enter your measurements</h2>
+    <form id="body-fat-form" novalidate>
+      <fieldset class="measure-units">
+        <legend>Units</legend>
+        <div class="unit-choices">
+          <label><input type="radio" name="unit" value="in" checked><span>Inches / lb</span></label>
+          <label><input type="radio" name="unit" value="cm"><span>Centimeters / kg</span></label>
+        </div>
+      </fieldset>
+      <div class="form-grid body-fat-fields">
+        <div class="form-group">
+          <label for="bf-sex">Sex used by the formula</label>
+          <select id="bf-sex" name="sex">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="bf-height">Height (<span data-length-unit>in</span>)</label>
+          <input type="number" id="bf-height" name="height" data-measure="length" inputmode="decimal" step="any" required placeholder="e.g. 70">
+        </div>
+        <div class="form-group">
+          <label for="bf-neck">Neck (<span data-length-unit>in</span>)</label>
+          <input type="number" id="bf-neck" name="neck" data-measure="length" inputmode="decimal" step="any" required placeholder="e.g. 15">
+        </div>
+        <div class="form-group">
+          <label for="bf-waist">Waist (<span data-length-unit>in</span>)</label>
+          <input type="number" id="bf-waist" name="waist" data-measure="length" inputmode="decimal" step="any" aria-describedby="bf-waist-help" required placeholder="e.g. 34">
+          <p id="bf-waist-help" class="field-hint">Measure around your navel.</p>
+        </div>
+        <div class="form-group" id="bf-hip-group" hidden>
+          <label for="bf-hip">Hips (<span data-length-unit>in</span>)</label>
+          <input type="number" id="bf-hip" name="hip" data-measure="length" inputmode="decimal" step="any" placeholder="e.g. 40" disabled>
+        </div>
+        <div class="form-group">
+          <label for="bf-weight">Weight (<span data-weight-unit>lb</span>) <span class="optional">optional</span></label>
+          <input type="number" id="bf-weight" name="weight" data-measure="weight" inputmode="decimal" step="any" placeholder="e.g. 160">
+        </div>
+      </div>
+      <p class="form-error" id="bf-error" role="alert" hidden></p>
+      <button class="btn btn-primary" type="submit">Calculate body fat</button>
+    </form>
+    <div id="bf-results" class="results" aria-live="polite"></div>
+  </div>
+  <aside class="card measurement-guide" aria-labelledby="measure-guide-title">
+    <h2 id="measure-guide-title">How to measure</h2>
+    <dl>
+      <dt>Height</dt><dd>Stand upright without shoes.</dd>
+      <dt>Neck</dt><dd>Wrap the tape just below your larynx without pulling it tight.</dd>
+      <dt>Waist</dt><dd>Use the navel for the male equation and the natural waist for the female equation. Keep the tape level and breathe normally.</dd>
+      <dt>Hips</dt><dd>For the female equation, measure around the widest part of your hips.</dd>
+    </dl>
+    <a href="#body-fat-method">Method and sources <span aria-hidden="true">↓</span></a>
+  </aside>
+</section>
+
+<section class="card method" id="body-fat-method" aria-labelledby="body-fat-method-title">
+  <h2 id="body-fat-method-title">How to calculate body fat percentage at home</h2>
+  <p>This calculator uses the classic circumference equations published by Hodgdon and Beckett in 1984. It converts your measurements to centimeters and estimates body fat from height and the required circumferences. If you enter body weight, it also estimates fat mass and fat-free mass.</p>
+  <p>The result is an estimate for adults. Measurements and the population used to develop the equations affect how closely it reflects individual body composition. For comparisons over time, measure at the same locations under similar conditions.</p>
+  <ul class="method-sources">
+    <li><a href="https://archive.org/details/DTIC_ADA143890">Hodgdon &amp; Beckett, male equation (NHRC 84-11)</a></li>
+    <li><a href="https://archive.org/details/DTIC_ADA146456">Hodgdon &amp; Beckett, female equation (NHRC 84-29)</a></li>
+  </ul>
+</section>
+  <section class="related-tools" aria-labelledby="related-tools-title">
+    <h2 id="related-tools-title">Related calculators</h2>
+    <ul>
+      <li><a href="/bmi-calculator/">BMI Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/weight-tracker/">Weight Tracker <span aria-hidden="true">→</span></a></li>
+      <li><a href="/tdee-calculator/">TDEE Calculator <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-wrap footer-inner">
+    <a class="wordmark" href="/">HealthMetricHub</a>
+    <p>These estimates are for general information. For personal health guidance, talk to a qualified health professional.</p>
+  </div>
+</footer>
+</body>
+</html>

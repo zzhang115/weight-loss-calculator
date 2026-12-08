@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight Loss Timeline Calculator | HealthMetricHub</title>
+<meta name="description" content="Model a weight change timeline using starting weight, goal weight, and an assumed calorie deficit.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="canonical" href="https://www.healthmetrichub.com/weight-loss-timeline-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HealthMetricHub">
+<meta property="og:title" content="Weight Loss Timeline Calculator | HealthMetricHub">
+<meta property="og:description" content="Model a weight change timeline using starting weight, goal weight, and an assumed calorie deficit.">
+<meta property="og:url" content="https://www.healthmetrichub.com/weight-loss-timeline-calculator/">
+<meta property="og:image" content="https://www.healthmetrichub.com/images/body-fat-tape.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="A teal measuring tape on a folded cotton towel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Weight Loss Timeline Calculator",
+      "url": "https://www.healthmetrichub.com/weight-loss-timeline-calculator/",
+      "description": "Model a weight change timeline using starting weight, goal weight, and an assumed calorie deficit.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HealthMetricHub",
+          "item": "https://www.healthmetrichub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Weight Loss Timeline Calculator",
+          "item": "https://www.healthmetrichub.com/weight-loss-timeline-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVBZ3JD3K"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body data-tool="timeline">
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="wordmark" href="/"><img src="/favicon-32x32.png" width="25" height="25" alt="">HealthMetricHub</a>
+    <nav aria-label="Main navigation"><a class="text-link" href="/#tools">All calculators <span aria-hidden="true">↘</span></a></nav>
+  </div>
+</header>
+<main class="site-wrap tool-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/#tools">All calculators</a><span aria-hidden="true">›</span><span aria-current="page">Weight Loss Timeline Calculator</span></nav>
+  <div class="tool-intro">
+    <h1>Weight Loss Timeline Calculator</h1>
+    <p>Model a weight change timeline using starting weight, goal weight, and an assumed calorie deficit.</p>
+  </div>
+<section id="timeline" class="section">
+  <div class="card">
+    <h2>Set your starting point and goal</h2>
+    <p class="desc">How long will it take to reach your goal? Enter your current and goal weight plus your planned daily calorie deficit. Includes plateau modeling — because most people's progress slows after the first few weeks.</p>
+
+    <div class="unit-toggle">
+      <button class="unit-btn active" onclick="setUnit('tl','imperial',this)">lbs</button>
+      <button class="unit-btn" onclick="setUnit('tl','metric',this)">kg</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="tl-current">Current Weight</label>
+        <input type="number" id="tl-current" placeholder="e.g. 200">
+      </div>
+      <div class="form-group">
+        <label for="tl-goal">Goal Weight</label>
+        <input type="number" id="tl-goal" placeholder="e.g. 165">
+      </div>
+      <div class="form-group" style="grid-column:1/-1">
+        <label for="tl-deficit">Daily Calorie Deficit: <strong id="tl-deficit-val">500</strong> calories</label>
+        <input type="range" id="tl-deficit" min="100" max="1200" step="50" value="500" oninput="document.getElementById('tl-deficit-val').textContent=this.value">
+      </div>
+      <div class="form-group">
+        <label for="tl-plateau">Account for Plateau Effect?</label>
+        <select id="tl-plateau">
+          <option value="yes">Yes — more realistic estimate</option>
+          <option value="no">No — simple calculation only</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="calcTimeline()">Show My Timeline ▶</button>
+
+    <div id="tl-results" class="results">
+      <div class="results-grid">
+        <div class="result-box highlight">
+          <span class="result-label">Time to Goal</span>
+          <div class="result-value" id="r-tl-weeks">—</div>
+          <div class="result-unit">weeks</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Estimated Date</span>
+          <div class="result-value" id="r-tl-date" style="font-size:1.1rem">—</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Weight to Lose</span>
+          <div class="result-value" id="r-tl-total">—</div>
+          <div class="result-unit" id="r-tl-unit">lbs</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Avg Rate/Week</span>
+          <div class="result-value" id="r-tl-rate">—</div>
+          <div class="result-unit" id="r-tl-rate-unit">lbs/week</div>
+        </div>
+      </div>
+
+      <div id="tl-insight" class="insight"></div>
+      <div class="chart-wrap"><canvas id="tl-chart" height="300"></canvas></div>
+
+      <div class="ad-slot" style="margin-top:20px">
+        <span>Advertisement</span>
+        <div style="min-height:250px;display:flex;align-items:center;justify-content:center;color:#bdbdbd;">300×250 Rectangle Ad</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📖 The Science Behind Weight Loss Timelines</h2>
+    <div style="color:var(--gray2);font-size:.93rem;line-height:1.8">
+      <p style="margin-bottom:12px">The classic rule is <strong>3,500 calories = 1 lb of fat</strong>. So a 500 cal/day deficit should produce ~1 lb/week. In practice, early weeks often show faster loss — that's mostly water and glycogen, not fat.</p>
+      <div class="insight" style="margin-bottom:12px"><strong>Why do plateaus happen?</strong> As you lose weight, your body is lighter and burns fewer calories. It also reduces NEAT (Non-Exercise Activity Thermogenesis — fidgeting, posture, daily movement) by up to 300 cal/day. This is called <em>adaptive thermogenesis</em>.</div>
+      <div class="insight success" style="margin-bottom:12px"><strong>The 0.5–1 lb/week rule:</strong> This pace is considered optimal for fat loss while preserving lean muscle. Faster rates (>2 lbs/week) risk muscle catabolism and nutrient deficiency.</div>
+      <div class="insight warn"><strong>Timeline math vs. reality:</strong> Real weight loss looks like a jagged line, not a smooth curve. Hormones, sodium intake, and menstrual cycles can shift scale weight by 2–5 lbs overnight. Focus on the 4-week trend, not daily numbers.</div>
+    </div>
+  </div>
+</section>
+  <section class="related-tools" aria-labelledby="related-tools-title">
+    <h2 id="related-tools-title">Related calculators</h2>
+    <ul>
+      <li><a href="/tdee-calculator/">TDEE Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/weight-tracker/">Weight Tracker <span aria-hidden="true">→</span></a></li>
+      <li><a href="/weight-loss-plateau-calculator/">Weight Loss Plateau Calculator <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-wrap footer-inner">
+    <a class="wordmark" href="/">HealthMetricHub</a>
+    <p>These estimates are for general information. For personal health guidance, talk to a qualified health professional.</p>
+  </div>
+</footer>
+</body>
+</html>

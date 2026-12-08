@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intermittent Fasting Calculator | HealthMetricHub</title>
+<meta name="description" content="Enter a start time to see the eating and fasting windows for a selected schedule.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="canonical" href="https://www.healthmetrichub.com/intermittent-fasting-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HealthMetricHub">
+<meta property="og:title" content="Intermittent Fasting Calculator | HealthMetricHub">
+<meta property="og:description" content="Enter a start time to see the eating and fasting windows for a selected schedule.">
+<meta property="og:url" content="https://www.healthmetrichub.com/intermittent-fasting-calculator/">
+<meta property="og:image" content="https://www.healthmetrichub.com/images/body-fat-tape.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="A teal measuring tape on a folded cotton towel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Intermittent Fasting Calculator",
+      "url": "https://www.healthmetrichub.com/intermittent-fasting-calculator/",
+      "description": "Enter a start time to see the eating and fasting windows for a selected schedule.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HealthMetricHub",
+          "item": "https://www.healthmetrichub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Intermittent Fasting Calculator",
+          "item": "https://www.healthmetrichub.com/intermittent-fasting-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVBZ3JD3K"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body data-tool="fasting">
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="wordmark" href="/"><img src="/favicon-32x32.png" width="25" height="25" alt="">HealthMetricHub</a>
+    <nav aria-label="Main navigation"><a class="text-link" href="/#tools">All calculators <span aria-hidden="true">↘</span></a></nav>
+  </div>
+</header>
+<main class="site-wrap tool-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/#tools">All calculators</a><span aria-hidden="true">›</span><span aria-current="page">Intermittent Fasting Calculator</span></nav>
+  <div class="tool-intro has-art" style="--intro-image: url(/images/intermittent-fasting.webp)">
+    <h1>Intermittent Fasting Calculator</h1>
+    <p>Enter a start time to see the eating and fasting windows for a selected schedule.</p>
+  </div>
+<section id="fasting" class="section">
+  <div class="card">
+    <h2>Set your fasting schedule</h2>
+    <p class="desc">Intermittent fasting (IF) is a time-restricted eating pattern, not a diet. Calculate your optimal eating and fasting windows based on your schedule, then see the metabolic benefits you'll experience during your fast.</p>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="if-protocol">Fasting Protocol</label>
+        <select id="if-protocol" onchange="updateIFProtocol()">
+          <option value="16:8">16:8 — 16h fast, 8h eating window (most popular)</option>
+          <option value="18:6">18:6 — 18h fast, 6h eating window</option>
+          <option value="20:4">20:4 — 20h fast, 4h eating window (Warrior Diet)</option>
+          <option value="14:10">14:10 — 14h fast, 10h eating window (beginner-friendly)</option>
+          <option value="OMAD">OMAD — One Meal A Day (23h fast)</option>
+          <option value="5:2">5:2 — Normal eating 5 days, 500 cal on 2 days</option>
+        </select>
+      </div>
+      <div class="form-group" id="if-wake-group">
+        <label for="if-wake">Wake-up Time</label>
+        <input type="time" id="if-wake" value="07:00" style="padding:10px 14px;border:1.5px solid var(--gray4);border-radius:8px;font-size:1rem;font-family:var(--font);background:var(--white)">
+      </div>
+      <div class="form-group" id="if-start-group">
+        <label for="if-start">Preferred Eating Window Start (optional)</label>
+        <input type="time" id="if-start" value="12:00" style="padding:10px 14px;border:1.5px solid var(--gray4);border-radius:8px;font-size:1rem;font-family:var(--font);background:var(--white)">
+      </div>
+      <div class="form-group">
+        <label for="if-goal">Your Goal</label>
+        <select id="if-goal">
+          <option value="loss">Weight Loss</option>
+          <option value="metabolic">Metabolic Health</option>
+          <option value="autophagy">Autophagy / Longevity</option>
+          <option value="muscle">Muscle Gain + Fat Loss (recomp)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="calcFasting()">Calculate My Fasting Schedule ▶</button>
+
+    <div id="if-results" class="results">
+      <div class="results-grid">
+        <div class="result-box highlight">
+          <span class="result-label">Fasting Window</span>
+          <div class="result-value" id="r-if-fast" style="font-size:1.1rem">—</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Eating Window</span>
+          <div class="result-value" id="r-if-eat" style="font-size:1.1rem">—</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Break Fast At</span>
+          <div class="result-value" id="r-if-break" style="font-size:1.1rem">—</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Stop Eating At</span>
+          <div class="result-value" id="r-if-stop" style="font-size:1.1rem">—</div>
+        </div>
+      </div>
+
+      <div id="if-timeline" style="margin-top:20px;padding:20px;background:var(--gray5);border-radius:var(--radius)">
+        <h3 style="font-size:.95rem;color:var(--gray2);margin-bottom:12px">📅 What's Happening in Your Body (24h Timeline)</h3>
+        <div id="if-body-events"></div>
+      </div>
+
+      <div id="if-insight" class="insight" style="margin-top:16px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔬 The Science of Intermittent Fasting</h2>
+    <div style="color:var(--gray2);font-size:.93rem;line-height:1.8">
+      <p style="margin-bottom:12px">IF works through multiple mechanisms beyond just reducing calorie intake. Research shows significant metabolic and hormonal benefits that begin at specific hours into a fast.</p>
+      <div class="insight" style="margin-bottom:12px"><strong>Hours 0–4:</strong> Food digestion and absorption. Insulin rises, shuttling glucose to cells. Fat burning is suppressed during this window.</div>
+      <div class="insight" style="margin-bottom:12px"><strong>Hours 4–8:</strong> Insulin falls. Glucagon rises. The body begins drawing on liver glycogen for energy. Blood glucose stabilizes.</div>
+      <div class="insight success" style="margin-bottom:12px"><strong>Hours 8–12:</strong> Glycogen stores depleting. Body shifts toward fat oxidation. Norepinephrine (metabolic rate hormone) begins rising. This is the fat-burning zone for most people.</div>
+      <div class="insight success" style="margin-bottom:12px"><strong>Hours 12–18:</strong> Liver glycogen nearly exhausted. Fat burning is the primary energy source. Ketone production begins. Growth hormone starts rising (muscle-preserving effect).</div>
+      <div class="insight success" style="margin-bottom:12px"><strong>Hours 16–24:</strong> Deep ketosis potential. Autophagy (cellular cleanup) peaks — cells recycle damaged proteins. HGH levels can rise 5× above baseline. Strong anti-inflammatory effects.</div>
+      <div class="insight warn"><strong>Who should be careful with IF:</strong> Pregnant/nursing women, people with history of eating disorders, type 1 diabetics, and those on insulin or blood sugar medication. Always consult your doctor before starting a fasting protocol.</div>
+    </div>
+  </div>
+</section>
+  <section class="related-tools" aria-labelledby="related-tools-title">
+    <h2 id="related-tools-title">Related calculators</h2>
+    <ul>
+      <li><a href="/tdee-calculator/">TDEE Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/macro-calculator/">Macro Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/water-intake-calculator/">Water Intake Calculator <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-wrap footer-inner">
+    <a class="wordmark" href="/">HealthMetricHub</a>
+    <p>These estimates are for general information. For personal health guidance, talk to a qualified health professional.</p>
+  </div>
+</footer>
+</body>
+</html>

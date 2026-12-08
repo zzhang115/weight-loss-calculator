@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight Tracker | HealthMetricHub</title>
+<meta name="description" content="Log your weight, see trends over time, and export entries from your browser.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="canonical" href="https://www.healthmetrichub.com/weight-tracker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HealthMetricHub">
+<meta property="og:title" content="Weight Tracker | HealthMetricHub">
+<meta property="og:description" content="Log your weight, see trends over time, and export entries from your browser.">
+<meta property="og:url" content="https://www.healthmetrichub.com/weight-tracker/">
+<meta property="og:image" content="https://www.healthmetrichub.com/images/body-fat-tape.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="A teal measuring tape on a folded cotton towel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Weight Tracker",
+      "url": "https://www.healthmetrichub.com/weight-tracker/",
+      "description": "Log your weight, see trends over time, and export entries from your browser.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HealthMetricHub",
+          "item": "https://www.healthmetrichub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Weight Tracker",
+          "item": "https://www.healthmetrichub.com/weight-tracker/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVBZ3JD3K"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body data-tool="tracker">
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="wordmark" href="/"><img src="/favicon-32x32.png" width="25" height="25" alt="">HealthMetricHub</a>
+    <nav aria-label="Main navigation"><a class="text-link" href="/#tools">All calculators <span aria-hidden="true">↘</span></a></nav>
+  </div>
+</header>
+<main class="site-wrap tool-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/#tools">All calculators</a><span aria-hidden="true">›</span><span aria-current="page">Weight Tracker</span></nav>
+  <div class="tool-intro">
+    <h1>Weight Tracker</h1>
+    <p>Log your weight, see trends over time, and export entries from your browser.</p>
+  </div>
+<section id="tracker" class="section">
+  <div class="card">
+    <h2>Log your weight</h2>
+    <p class="desc">Log your weight over time — stored locally in your browser. No account needed, no data leaves your device.</p>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="tr-date">Date</label>
+        <input type="date" id="tr-date" style="padding:10px 14px;border:1.5px solid var(--gray4);border-radius:8px;font-size:1rem;font-family:var(--font);background:var(--white)">
+      </div>
+      <div class="form-group">
+        <label for="tr-weight">Weight (lbs or kg)</label>
+        <input type="number" id="tr-weight" step="0.1" placeholder="e.g. 182.4">
+      </div>
+      <div class="form-group" style="grid-column:1/-1">
+        <label for="tr-note">Note (optional)</label>
+        <input type="text" id="tr-note" placeholder="e.g. Started gym, felt good" style="padding:10px 14px;border:1.5px solid var(--gray4);border-radius:8px;font-size:1rem;font-family:var(--font)">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="addLog()">+ Log Weight</button>
+
+    <div id="tr-stats" style="display:none;margin-top:24px">
+      <div class="results-grid" id="tr-stat-boxes"></div>
+      <div class="chart-wrap" style="margin-top:20px"><canvas id="tr-chart" height="280"></canvas></div>
+      <div style="display:flex;gap:10px;margin-top:20px;align-items:center">
+        <h3 style="font-size:1rem;color:var(--gray2)">Log Entries</h3>
+        <button class="btn btn-secondary" style="margin-top:0;padding:6px 14px;font-size:.82rem" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="btn btn-danger" style="margin-top:0;padding:6px 14px;font-size:.82rem" onclick="clearLog()">🗑 Clear All</button>
+      </div>
+      <div id="tr-log" style="margin-top:10px"></div>
+    </div>
+    <div id="tr-empty" style="text-align:center;padding:30px;color:var(--gray3);display:none">
+      <div style="font-size:2rem;font-weight:700;color:var(--green2);margin-bottom:8px">Start Your Journey</div>
+      <p style="font-size:.95rem;color:var(--gray3);margin-bottom:12px">Log your first weight entry to start tracking your progress!</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📖 Why Tracking Your Weight Works</h2>
+    <div style="color:var(--gray2);font-size:.93rem;line-height:1.8">
+      <p style="margin-bottom:12px">Research consistently shows that people who self-monitor their weight lose significantly more than those who don't. A 2019 meta-analysis found daily weighers lost an average of <strong>6.6 lbs more</strong> over 12 months than non-weighers.</p>
+      <div class="insight" style="margin-bottom:12px"><strong>Best time to weigh in:</strong> First thing in the morning, after using the bathroom and before eating. This minimizes daily variation from food and water weight. Use the same scale in the same spot each time.</div>
+      <div class="insight success" style="margin-bottom:12px"><strong>Watch the trend, not the number:</strong> Daily weight fluctuates 1–5 lbs due to water retention, sodium, hormones, and digestion. The 7-day moving average (shown in the chart above) is your real signal — ignore day-to-day noise.</div>
+      <div class="insight warn"><strong>Scale anxiety is common:</strong> If daily weigh-ins cause stress, switch to 2–3 times per week. The consistency matters more than the frequency. Even weekly tracking is far better than none at all.</div>
+    </div>
+  </div>
+</section>
+  <section class="related-tools" aria-labelledby="related-tools-title">
+    <h2 id="related-tools-title">Related calculators</h2>
+    <ul>
+      <li><a href="/body-fat-calculator/">Body Fat Percentage Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/weight-loss-timeline-calculator/">Weight Loss Timeline Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/weight-loss-plateau-calculator/">Weight Loss Plateau Calculator <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-wrap footer-inner">
+    <a class="wordmark" href="/">HealthMetricHub</a>
+    <p>These estimates are for general information. For personal health guidance, talk to a qualified health professional.</p>
+  </div>
+</footer>
+</body>
+</html>

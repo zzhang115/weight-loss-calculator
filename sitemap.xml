@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.healthmetrichub.com/</loc>
-    <lastmod>2026-05-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://www.healthmetrichub.com/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/body-fat-calculator/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/bmi-calculator/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/ideal-weight-calculator/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/weight-tracker/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/tdee-calculator/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/macro-calculator/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/weight-loss-timeline-calculator/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/weight-loss-plateau-calculator/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/water-intake-calculator/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/intermittent-fasting-calculator/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/calories-burned-calculator/</loc></url>
+  <url><loc>https://www.healthmetrichub.com/one-rep-max-calculator/</loc></url>
 </urlset>

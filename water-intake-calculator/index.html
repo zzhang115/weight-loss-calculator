@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Intake Calculator | HealthMetricHub</title>
+<meta name="description" content="Estimate daily water needs using body weight, activity, and climate.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="canonical" href="https://www.healthmetrichub.com/water-intake-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HealthMetricHub">
+<meta property="og:title" content="Water Intake Calculator | HealthMetricHub">
+<meta property="og:description" content="Estimate daily water needs using body weight, activity, and climate.">
+<meta property="og:url" content="https://www.healthmetrichub.com/water-intake-calculator/">
+<meta property="og:image" content="https://www.healthmetrichub.com/images/body-fat-tape.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="A teal measuring tape on a folded cotton towel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Water Intake Calculator",
+      "url": "https://www.healthmetrichub.com/water-intake-calculator/",
+      "description": "Estimate daily water needs using body weight, activity, and climate.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HealthMetricHub",
+          "item": "https://www.healthmetrichub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Water Intake Calculator",
+          "item": "https://www.healthmetrichub.com/water-intake-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVBZ3JD3K"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body data-tool="water">
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="wordmark" href="/"><img src="/favicon-32x32.png" width="25" height="25" alt="">HealthMetricHub</a>
+    <nav aria-label="Main navigation"><a class="text-link" href="/#tools">All calculators <span aria-hidden="true">↘</span></a></nav>
+  </div>
+</header>
+<main class="site-wrap tool-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/#tools">All calculators</a><span aria-hidden="true">›</span><span aria-current="page">Water Intake Calculator</span></nav>
+  <div class="tool-intro has-art" style="--intro-image: url(/images/water-intake.webp)">
+    <h1>Water Intake Calculator</h1>
+    <p>Estimate daily water needs using body weight, activity, and climate.</p>
+  </div>
+<section id="water" class="section">
+  <div class="card">
+    <h2>Enter your details</h2>
+    <p class="desc">Hydration is one of the most overlooked factors in weight loss. Water suppresses appetite, boosts metabolism, and is essential for fat metabolism. Use this calculator to get your personalized daily target.</p>
+
+    <div class="unit-toggle">
+      <button class="unit-btn active" onclick="setUnit('water','imperial',this)">Imperial (lbs)</button>
+      <button class="unit-btn" onclick="setUnit('water','metric',this)">Metric (kg)</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group water-imperial">
+        <label for="water-weight-lb">Body Weight (lbs)</label>
+        <input type="number" id="water-weight-lb" placeholder="e.g. 170">
+      </div>
+      <div class="form-group water-metric" style="display:none">
+        <label for="water-weight-kg">Body Weight (kg)</label>
+        <input type="number" id="water-weight-kg" placeholder="e.g. 77">
+      </div>
+      <div class="form-group">
+        <label for="water-activity">Activity Level</label>
+        <select id="water-activity">
+          <option value="1.0">Sedentary (desk job, minimal exercise)</option>
+          <option value="1.2">Lightly Active (1–3 workouts/week)</option>
+          <option value="1.4" selected>Moderately Active (4–5 workouts/week)</option>
+          <option value="1.6">Very Active (intense daily exercise)</option>
+          <option value="1.8">Athlete (2× daily or intense endurance)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="water-climate">Climate / Environment</label>
+        <select id="water-climate">
+          <option value="1.0">Temperate (normal indoor/outdoor)</option>
+          <option value="1.1">Warm / Humid</option>
+          <option value="1.2">Hot Climate or High Altitude</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="water-goal">Goal</label>
+        <select id="water-goal">
+          <option value="1.0">General Health</option>
+          <option value="1.1">Weight Loss (extra for metabolism)</option>
+          <option value="1.15">Performance / Endurance</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="calcWater()">Calculate My Water Target ▶</button>
+
+    <div id="water-results" class="results">
+      <div class="results-grid">
+        <div class="result-box highlight">
+          <span class="result-label">Daily Target</span>
+          <div class="result-value" id="r-water-oz">—</div>
+          <div class="result-unit">fl oz per day</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">In Liters</span>
+          <div class="result-value" id="r-water-l">—</div>
+          <div class="result-unit">liters per day</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">In Cups (8 oz)</span>
+          <div class="result-value" id="r-water-cups">—</div>
+          <div class="result-unit">cups per day</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Standard Bottles</span>
+          <div class="result-value" id="r-water-bottles">—</div>
+          <div class="result-unit">× 16.9 oz bottles</div>
+        </div>
+      </div>
+      <div id="water-schedule" class="insight" style="margin-top:16px"></div>
+      <div id="water-insight" class="insight" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Why Hydration Accelerates Weight Loss</h2>
+    <div style="color:var(--gray2);font-size:.93rem;line-height:1.8">
+      <p style="margin-bottom:12px">Water isn't just essential for survival — it directly influences fat metabolism, appetite control, and calorie burning. Even mild dehydration (1–2% body weight) measurably impairs these processes.</p>
+      <div class="insight success" style="margin-bottom:12px"><strong>Metabolism boost (thermogenesis):</strong> Drinking 17 oz (500ml) of cold water increases metabolic rate by 24–30% for 30–40 minutes. A 2003 study in <em>Journal of Clinical Endocrinology & Metabolism</em> found this could burn an extra 50+ calories per day with consistent hydration.</div>
+      <div class="insight" style="margin-bottom:12px"><strong>Appetite suppression:</strong> A 2010 clinical trial found adults who drank 500ml before each meal lost 44% more weight over 12 weeks than non-pre-meal drinkers. Thirst is often mistaken for hunger — drinking first before snacking can cut unnecessary calories.</div>
+      <div class="insight" style="margin-bottom:12px"><strong>Fat burning requires water:</strong> Lipolysis (the process of burning fat) requires water molecules. Dehydration literally slows fat burning at the cellular level.</div>
+      <div class="insight warn"><strong>Signs of dehydration to watch:</strong> Dark yellow urine, headaches, fatigue, brain fog, hunger cravings, and workout performance drops — all impair your weight loss efforts. Aim for light yellow urine as your benchmark.</div>
+    </div>
+  </div>
+</section>
+  <section class="related-tools" aria-labelledby="related-tools-title">
+    <h2 id="related-tools-title">Related calculators</h2>
+    <ul>
+      <li><a href="/calories-burned-calculator/">Calories Burned Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/tdee-calculator/">TDEE Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/weight-tracker/">Weight Tracker <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-wrap footer-inner">
+    <a class="wordmark" href="/">HealthMetricHub</a>
+    <p>These estimates are for general information. For personal health guidance, talk to a qualified health professional.</p>
+  </div>
+</footer>
+</body>
+</html>

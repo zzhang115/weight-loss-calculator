@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI Calculator | HealthMetricHub</title>
+<meta name="description" content="Calculate adult body mass index from height and weight and see a reference chart.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="canonical" href="https://www.healthmetrichub.com/bmi-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HealthMetricHub">
+<meta property="og:title" content="BMI Calculator | HealthMetricHub">
+<meta property="og:description" content="Calculate adult body mass index from height and weight and see a reference chart.">
+<meta property="og:url" content="https://www.healthmetrichub.com/bmi-calculator/">
+<meta property="og:image" content="https://www.healthmetrichub.com/images/body-fat-tape.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="A teal measuring tape on a folded cotton towel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "BMI Calculator",
+      "url": "https://www.healthmetrichub.com/bmi-calculator/",
+      "description": "Calculate adult body mass index from height and weight and see a reference chart.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HealthMetricHub",
+          "item": "https://www.healthmetrichub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BMI Calculator",
+          "item": "https://www.healthmetrichub.com/bmi-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVBZ3JD3K"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body data-tool="bmi">
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="wordmark" href="/"><img src="/favicon-32x32.png" width="25" height="25" alt="">HealthMetricHub</a>
+    <nav aria-label="Main navigation"><a class="text-link" href="/#tools">All calculators <span aria-hidden="true">↘</span></a></nav>
+  </div>
+</header>
+<main class="site-wrap tool-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/#tools">All calculators</a><span aria-hidden="true">›</span><span aria-current="page">BMI Calculator</span></nav>
+  <div class="tool-intro">
+    <h1>Body Mass Index (BMI) Calculator</h1>
+    <p>Calculate adult body mass index from height and weight and see a reference chart.</p>
+  </div>
+<section id="bmi" class="section">
+  <div class="card">
+    <h2>Enter your height and weight</h2>
+    <p class="desc">Body Mass Index gives a quick estimate of whether your weight is healthy for your height. Note: BMI doesn't measure body fat directly — athletes and muscular people may show "overweight" BMI despite being very healthy.</p>
+
+    <div class="unit-toggle">
+      <button class="unit-btn active" onclick="setUnit('bmi','imperial',this)">Imperial</button>
+      <button class="unit-btn" onclick="setUnit('bmi','metric',this)">Metric</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group bmi-imperial">
+        <label for="bmi-weight-lb">Weight (lbs)</label>
+        <input type="number" id="bmi-weight-lb" placeholder="e.g. 170">
+      </div>
+      <div class="form-group bmi-metric" style="display:none">
+        <label for="bmi-weight-kg">Weight (kg)</label>
+        <input type="number" id="bmi-weight-kg" placeholder="e.g. 77">
+      </div>
+      <div class="form-group bmi-imperial">
+        <label for="bmi-height-ft">Height (ft) <span style="font-weight:400;font-size:.8rem">e.g. 5.75 = 5'9"</span></label>
+        <input type="number" id="bmi-height-ft" step="0.01" placeholder="e.g. 5.75">
+      </div>
+      <div class="form-group bmi-metric" style="display:none">
+        <label for="bmi-height-cm">Height (cm)</label>
+        <input type="number" id="bmi-height-cm" placeholder="e.g. 175">
+      </div>
+      <div class="form-group">
+        <label for="bmi-age">Age</label>
+        <input type="number" id="bmi-age" placeholder="e.g. 30">
+      </div>
+      <div class="form-group">
+        <label for="bmi-sex">Sex</label>
+        <select id="bmi-sex"><option value="male">Male</option><option value="female">Female</option></select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="calcBMI()">Calculate BMI ▶</button>
+
+    <div id="bmi-results" class="results">
+      <div class="results-grid">
+        <div class="result-box highlight">
+          <span class="result-label">Your BMI</span>
+          <div class="result-value" id="r-bmi">—</div>
+          <div class="result-unit">kg/m²</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Category</span>
+          <div class="result-value" id="r-bmi-cat" style="font-size:1.1rem">—</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Healthy Weight Range</span>
+          <div class="result-value" id="r-bmi-range" style="font-size:1rem">—</div>
+          <div class="result-unit" id="r-bmi-range-unit">lbs</div>
+        </div>
+        <div class="result-box">
+          <span class="result-label">Weight to Lose/Gain</span>
+          <div class="result-value" id="r-bmi-diff">—</div>
+          <div class="result-unit" id="r-bmi-diff-unit">lbs to ideal</div>
+        </div>
+      </div>
+
+      <div class="bmi-gauge-wrap">
+        <div class="bmi-bar">
+          <div class="bmi-marker" id="bmi-marker" style="left:0%"></div>
+        </div>
+        <div class="bmi-labels">
+          <span>Under<br>(&lt;18.5)</span>
+          <span>Normal<br>(18.5–24.9)</span>
+          <span>Overweight<br>(25–29.9)</span>
+          <span>Obese<br>(30+)</span>
+        </div>
+      </div>
+      <div class="bmi-category" id="bmi-cat-text"></div>
+
+      <div id="bmi-insight" class="insight" style="margin-top:16px"></div>
+
+      <div class="ad-slot" style="margin-top:20px">
+        <span>Advertisement</span>
+        <div style="min-height:250px;display:flex;align-items:center;justify-content:center;color:#bdbdbd;">300×250 Rectangle Ad</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 BMI Reference Table</h2>
+    <table class="ex-table">
+      <thead><tr><th>BMI</th><th>Category</th><th>Health Risk</th></tr></thead>
+      <tbody>
+        <tr><td>&lt; 18.5</td><td>Underweight</td><td>Malnutrition risk, osteoporosis</td></tr>
+        <tr><td>18.5 – 24.9</td><td style="color:var(--green);font-weight:700">Normal Weight ✓</td><td>Lowest risk range</td></tr>
+        <tr><td>25.0 – 29.9</td><td>Overweight</td><td>Moderate — elevated diabetes/heart risk</td></tr>
+        <tr><td>30.0 – 34.9</td><td>Obese (Class I)</td><td>High risk</td></tr>
+        <tr><td>35.0 – 39.9</td><td>Obese (Class II)</td><td>Very high risk</td></tr>
+        <tr><td>≥ 40.0</td><td>Obese (Class III)</td><td>Extremely high risk — seek medical guidance</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="card method" aria-label="Frequently asked questions">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Is BMI accurate for athletes and muscular people?</summary><p>No — BMI is a rough population-level screening tool. It does not distinguish between muscle and fat. A bodybuilder may have a BMI of 30 (obese) while having less than 10% body fat. Use the Body Fat % calculator for a more accurate picture if you have significant muscle mass.</p></details>
+</section>
+  <section class="related-tools" aria-labelledby="related-tools-title">
+    <h2 id="related-tools-title">Related calculators</h2>
+    <ul>
+      <li><a href="/body-fat-calculator/">Body Fat Percentage Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/ideal-weight-calculator/">Ideal Weight Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/weight-tracker/">Weight Tracker <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-wrap footer-inner">
+    <a class="wordmark" href="/">HealthMetricHub</a>
+    <p>These estimates are for general information. For personal health guidance, talk to a qualified health professional.</p>
+  </div>
+</footer>
+</body>
+</html>

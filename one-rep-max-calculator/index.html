@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Rep Max Calculator | HealthMetricHub</title>
+<meta name="description" content="Estimate a one-rep max and training weights using a lift and the number of repetitions.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f5f7f4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<link rel="canonical" href="https://www.healthmetrichub.com/one-rep-max-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HealthMetricHub">
+<meta property="og:title" content="One-Rep Max Calculator | HealthMetricHub">
+<meta property="og:description" content="Estimate a one-rep max and training weights using a lift and the number of repetitions.">
+<meta property="og:url" content="https://www.healthmetrichub.com/one-rep-max-calculator/">
+<meta property="og:image" content="https://www.healthmetrichub.com/images/body-fat-tape.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="A teal measuring tape on a folded cotton towel">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "One-Rep Max Calculator",
+      "url": "https://www.healthmetrichub.com/one-rep-max-calculator/",
+      "description": "Estimate a one-rep max and training weights using a lift and the number of repetitions.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "HealthMetricHub",
+          "item": "https://www.healthmetrichub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "One-Rep Max Calculator",
+          "item": "https://www.healthmetrichub.com/one-rep-max-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2VVBZ3JD3K"></script>
+<script defer src="/assets/analytics.js"></script>
+<script defer src="/assets/tools.js"></script>
+</head>
+<body data-tool="onerm">
+<header class="site-header">
+  <div class="site-wrap header-inner">
+    <a class="wordmark" href="/"><img src="/favicon-32x32.png" width="25" height="25" alt="">HealthMetricHub</a>
+    <nav aria-label="Main navigation"><a class="text-link" href="/#tools">All calculators <span aria-hidden="true">↘</span></a></nav>
+  </div>
+</header>
+<main class="site-wrap tool-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/#tools">All calculators</a><span aria-hidden="true">›</span><span aria-current="page">One-Rep Max Calculator</span></nav>
+  <div class="tool-intro">
+    <h1>One-Rep Max Calculator</h1>
+    <p>Estimate a one-rep max and training weights using a lift and the number of repetitions.</p>
+  </div>
+<section id="onerm" class="section">
+  <div class="card">
+    <h2>Enter your lift and repetitions</h2>
+    <p class="desc">Your One Rep Max is the maximum weight you can lift for a single repetition. Used by strength athletes and coaches to prescribe training loads. No need to max out — lift a submaximal weight and let the formula calculate your 1RM.</p>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="orm-weight">Weight Lifted</label>
+        <input type="number" id="orm-weight" placeholder="e.g. 185 lbs or 84 kg">
+      </div>
+      <div class="form-group">
+        <label for="orm-reps">Reps Completed (1–10 for best accuracy)</label>
+        <input type="number" id="orm-reps" min="1" max="30" placeholder="e.g. 5">
+      </div>
+      <div class="form-group">
+        <label for="orm-unit">Unit</label>
+        <select id="orm-unit">
+          <option value="lbs">lbs</option>
+          <option value="kg">kg</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="orm-exercise">Exercise (for context)</label>
+        <select id="orm-exercise">
+          <option value="Bench Press">Bench Press</option>
+          <option value="Squat">Back Squat</option>
+          <option value="Deadlift">Deadlift</option>
+          <option value="Overhead Press">Overhead Press</option>
+          <option value="Barbell Row">Barbell Row</option>
+          <option value="Other">Other Exercise</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="calcORM()">Calculate My 1RM ▶</button>
+
+    <div id="orm-results" class="results">
+      <div class="results-grid" id="orm-formula-boxes"></div>
+      <div id="orm-insight" class="insight" style="margin-top:16px"></div>
+
+      <h3 style="margin:24px 0 12px;font-size:1rem;color:var(--gray2)">Training Load Table (% of estimated 1RM)</h3>
+      <table class="ex-table" id="orm-table">
+        <thead><tr><th>%</th><th>Weight</th><th>Rep Range</th><th>Training Zone</th></tr></thead>
+        <tbody id="orm-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📖 How to Use 1RM for Weight Loss</h2>
+    <div style="color:var(--gray2);font-size:.93rem;line-height:1.8">
+      <p style="margin-bottom:12px">Strength training is one of the most powerful tools for long-term weight management. Unlike cardio, it builds muscle which raises your resting metabolic rate (RMR) — meaning you burn more calories 24/7, not just during the workout.</p>
+      <div class="insight success" style="margin-bottom:12px"><strong>For fat loss + muscle retention:</strong> Train at 70–85% of 1RM, 3–5 sets, 6–12 reps. This rep range optimizes hypertrophy and is the sweet spot for maintaining muscle during a calorie deficit.</div>
+      <div class="insight" style="margin-bottom:12px"><strong>Progressive overload:</strong> Aim to increase weight by 2.5–5 lbs (or add 1 rep) every 1–2 weeks. This is the primary driver of muscle growth and metabolic adaptation.</div>
+      <div class="insight" style="margin-bottom:12px"><strong>Compound lifts first:</strong> Bench press, squat, deadlift, and overhead press recruit the most muscle mass, burning the most calories and producing the greatest anabolic hormone response.</div>
+      <div class="insight warn"><strong>Safety note:</strong> Never attempt a true 1RM without a spotter and proper warm-up. Submaximal testing (3–5 reps) fed into this calculator is safer and accurate to within 2–5%.</div>
+    </div>
+  </div>
+</section>
+  <section class="related-tools" aria-labelledby="related-tools-title">
+    <h2 id="related-tools-title">Related calculators</h2>
+    <ul>
+      <li><a href="/calories-burned-calculator/">Calories Burned Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/body-fat-calculator/">Body Fat Percentage Calculator <span aria-hidden="true">→</span></a></li>
+      <li><a href="/water-intake-calculator/">Water Intake Calculator <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="site-wrap footer-inner">
+    <a class="wordmark" href="/">HealthMetricHub</a>
+    <p>These estimates are for general information. For personal health guidance, talk to a qualified health professional.</p>
+  </div>
+</footer>
+</body>
+</html>
