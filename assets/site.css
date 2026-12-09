@@ -544,6 +544,54 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .body-fat-card .result-value { font-size: 1.3rem; }
 .body-fat-card .highlight .result-value { font-size: 1.75rem; }
 
+.body-fat-result-range {
+  margin-top: 6px;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.body-fat-reference { margin-top: 20px; }
+.body-fat-reference h3 { font-size: 1.05rem; }
+.body-fat-reference table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+
+.body-fat-reference caption {
+  margin-bottom: 7px;
+  color: var(--muted);
+  text-align: start;
+}
+
+.body-fat-reference th, .body-fat-reference td {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+
+.body-fat-reference thead { background: var(--gray5); }
+.body-fat-reference th { overflow-wrap: anywhere; }
+.body-fat-reference tbody th { font-weight: 600; }
+
+.body-fat-reference thead th:last-child, .body-fat-reference td {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.body-fat-reference td { white-space: nowrap; }
+
+.body-fat-reference tr[aria-current] { background: var(--greenlt); color: var(--green); }
+.body-fat-reference tr[aria-current] > * { font-weight: 800; }
+
+.body-fat-reference-match {
+  display: inline-block;
+  margin-inline-start: 4px;
+  padding: 1px 6px;
+  border: 1px solid var(--green3);
+  border-radius: 6px;
+  font-size: .72rem;
+}
+
+.body-fat-reference p { margin-top: 8px; color: var(--muted); font-size: .8rem; }
+.body-fat-reference a { color: var(--green); }
+
 .measurement-guide dl { margin-top: 12px; }
 .measurement-guide dt { margin-top: 9px; font-size: .9rem; font-weight: 800; }
 .measurement-guide dd { color: var(--muted); font-size: .88rem; }

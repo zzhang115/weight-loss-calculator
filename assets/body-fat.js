@@ -12,7 +12,7 @@ const convertedValues = new WeakMap();
 const poundsToKilograms = 0.45359237;
 const inchesToCentimeters = 2.54;
 const copyElement = document.getElementById('bf-copy');
-const copy = copyElement ? JSON.parse(copyElement.textContent) : {
+const copy = {
   example: 'e.g.',
   waistFemale: 'Measure around your natural waist.',
   waistMale: 'Measure around your navel.',
@@ -26,6 +26,20 @@ const copy = copyElement ? JSON.parse(copyElement.textContent) : {
   bodyFat: 'Estimated body fat',
   fatMass: 'Estimated fat mass',
   leanMass: 'Estimated fat-free mass',
+  reference: {
+    title: 'Body fat reference ranges',
+    male: 'U.S. men aged 20 and older',
+    female: 'U.S. women aged 20 and older',
+    range: 'Population range',
+    bodyFat: 'Body fat',
+    lower: 'Lower quarter',
+    middle: 'Middle half',
+    upper: 'Upper quarter',
+    current: 'Your estimate',
+    note: 'Tape-measure estimates can differ from the DXA scan measurements used in the survey.',
+    source: 'CDC NHANES 1999–2004, Table 3',
+  },
+  ...(copyElement ? JSON.parse(copyElement.textContent) : {}),
 };
 const decimalOptions = { minimumFractionDigits: 1, maximumFractionDigits: 1 };
 const decimalFormat = new Intl.NumberFormat(document.documentElement.lang, decimalOptions);
@@ -37,6 +51,8 @@ const percentageFormat = new Intl.NumberFormat(document.documentElement.lang, {
   ...decimalOptions,
   style: 'percent',
 });
+// CDC NHANES 1999–2004, Table 3: 25th and 75th percentiles, ages 20+, all race and ethnicity.
+const adultBodyFatQuartiles = { male: [24.1, 32.1], female: [35.4, 44.7] };
 const examples = {
   in: { neck: 15, waist: 34, hip: 40, weight: 160 },
   cm: { neck: 38, waist: 86, hip: 102, weight: 73 },
@@ -145,6 +161,39 @@ function reportBodyFatError(message, input) {
   input.focus();
 }
 
+function bodyFatReference(percentage, sex) {
+  const labels = copy.reference;
+  const [lower, upper] = adultBodyFatQuartiles[sex];
+  const lowerText = percentageFormat.format(lower / 100);
+  const upperText = percentageFormat.format(upper / 100);
+  const ranges = [
+    { label: labels.lower, interval: `&lt; ${lowerText}` },
+    { label: labels.middle, interval: `${lowerText} – &lt;${upperText}` },
+    { label: labels.upper, interval: `≥ ${upperText}` },
+  ];
+  const match = percentage < lower ? 0 : percentage < upper ? 1 : 2;
+  const rows = ranges.map(({ label, interval }, index) => {
+    const current = index === match;
+    return `<tr${current ? ' aria-current="true"' : ''}>
+      <th scope="row">${label}${current ? ` <span class="body-fat-reference-match">${labels.current}</span>` : ''}</th>
+      <td>${interval}</td>
+    </tr>`;
+  }).join('');
+
+  return {
+    label: ranges[match].label,
+    markup: `<section class="body-fat-reference" aria-labelledby="bf-reference-title">
+      <h3 id="bf-reference-title">${labels.title}</h3>
+      <table>
+        <caption>${labels[sex]}</caption>
+        <thead><tr><th scope="col">${labels.range}</th><th scope="col">${labels.bodyFat}</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p>${labels.note} <a href="https://www.cdc.gov/nchs/data/series/sr_11/sr11_250.pdf#page=18">${labels.source}</a></p>
+    </section>`,
+  };
+}
+
 bodyFatForm.addEventListener('input', event => {
   convertedValues.delete(event.target);
   if (event.target === heightFeet || event.target === heightInches) exactImperialHeight = undefined;
@@ -221,14 +270,21 @@ bodyFatForm.addEventListener('submit', event => {
     return;
   }
 
-  const percentageMarkup = `<div class="result-box highlight"><span class="result-label">${copy.bodyFat}</span><div id="r-bf" class="result-value">${percentageFormat.format(percentage / 100)}</div></div>`;
+  // Match the displayed precision so the printed percentage and highlighted row agree at boundaries.
+  const displayedPercentage = Math.round(percentage * 10) / 10;
+  const reference = bodyFatReference(displayedPercentage, sex.value);
+  const percentageMarkup = `<div class="result-box highlight">
+    <span class="result-label">${copy.bodyFat}</span>
+    <div id="r-bf" class="result-value">${percentageFormat.format(displayedPercentage / 100)}</div>
+    <p class="body-fat-result-range">${reference.label}</p>
+  </div>`;
   const mass = measurementValue(weight);
   const weightUnit = inputUnit === 'in' ? 'lb' : 'kg';
   const fatMass = mass * percentage / 100;
   const massMarkup = Number.isFinite(mass) ? `
     <div class="result-box"><span class="result-label">${copy.fatMass}</span><div id="r-bf-fat" class="result-value">${decimalFormat.format(fatMass)} ${weightUnit}</div></div>
     <div class="result-box"><span class="result-label">${copy.leanMass}</span><div id="r-bf-lean" class="result-value">${decimalFormat.format(mass - fatMass)} ${weightUnit}</div></div>` : '';
-  bodyFatResults.innerHTML = `<div class="results-grid">${percentageMarkup}${massMarkup}</div>`;
+  bodyFatResults.innerHTML = `<div class="results-grid">${percentageMarkup}${massMarkup}</div>${reference.markup}`;
   bodyFatResults.classList.add('show');
 });
 
